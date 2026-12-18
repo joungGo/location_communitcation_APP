@@ -41,10 +41,10 @@ tasks.withType<Test> {
 spotless {
     kotlin {
         target("src/**/*.kt")
-        ktlint()
+        ktlint().setEditorConfigPath(rootProject.file("../.editorconfig"))
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint()
+        ktlint().setEditorConfigPath(rootProject.file("../.editorconfig"))
     }
 }
