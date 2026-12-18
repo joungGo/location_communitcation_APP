@@ -1,0 +1,24 @@
+# Gradle / build
+.gradle/
+build/
+.kotlin/
+
+# Android / IDE
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+
+# Secrets (never commit)
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+secrets/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+.DS_Store
