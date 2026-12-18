@@ -1,0 +1,22 @@
+# LoComm
+
+위치 기반 커뮤니케이션 앱. 안드로이드 먼저.
+
+- `android/`: Kotlin + Jetpack Compose 앱. 독립 Gradle 빌드라 `android/` 안에서 `./gradlew`를 실행한다.
+- `server/`: Spring Boot(Kotlin) API. 마찬가지로 `server/` 안에서 `./gradlew`를 실행한다.
+
+## 명령
+
+- 서버 검사+테스트: `cd server && ./gradlew check`
+- 앱 포맷 검사+단위 테스트: `cd android && ./gradlew spotlessCheck testDebugUnitTest` (Android SDK 필요)
+- 포맷 자동 정리: 각 폴더에서 `./gradlew spotlessApply`
+
+## 함정
+
+- 두 빌드는 루트에서 묶여 있지 않다. 루트에서 `./gradlew`를 찾지 말 것.
+- 클라우드 세션에서는 Android SDK(dl.google.com)를 못 받을 수 있다. 그때 앱 검증은 GitHub Actions CI 결과로 한다.
+- 위치 권한(특히 백그라운드 위치)은 Android 버전별로 요청 흐름이 다르다. 권한 관련 변경은 실제 기기나 에뮬레이터 결과를 같이 보고한다.
+
+## 작업을 끝낼 때
+
+완료 기준을 먼저 적고, 실제로 실행한 테스트 명령과 결과를 보고에 붙인다.
