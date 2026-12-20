@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시스템 알림 모음</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.noti{text-decoration:none}
+a.noti:focus-visible{outline:2px solid var(--static-white);outline-offset:2px}
+.noti{display:flex;gap:var(--space-12);padding:var(--space-12) var(--space-16);border-radius:var(--radius-20);background:var(--surface-elevated-primary);color:var(--foreground-neutral-primary)}
+.noti .ic{width:32px;height:32px;flex:none;border-radius:var(--radius-10);display:flex;align-items:center;justify-content:center}
+.noti .tx{flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32) var(--space-12) var(--space-16); background: var(--surface-neutral-inverse); color: var(--static-white); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2)">
+    <span class="label-1-normal" style="opacity: 0.8">12월 19일 토요일</span>
+    <span class="title-1" style="font-weight: 600">23:42</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+    <a class="noti" href="S10-match.dc.html" aria-label="서로 호감 알림 열기">
+      <span class="ic" style="background: var(--surface-brand-primary); color: var(--static-white)"><x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s18}}"></x-import></span>
+      <span class="tx"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">로콤 · 지금</span><span class="headline-2">서로 호감이에요</span><span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">하늘님과 서로 호감을 보냈어요. 먼저 인사해 보세요.</span></span>
+    </a>
+    <a class="noti" href="S12-chat-active.dc.html" aria-label="새 메시지 알림 열기">
+      <span class="ic" style="background: var(--background-neutral-secondary); color: var(--foreground-brand-primary)"><x-import component-from-global-scope="LoComm.Icon" name="bubbleFill" size="{{s18}}"></x-import></span>
+      <span class="tx"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">로콤 · 1분 전</span><span class="headline-2">하늘</span><span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">저도 인사하고 싶었어요!</span></span>
+    </a>
+    <a class="noti" href="S17-inbox.dc.html" aria-label="이름 공개 호감 알림 열기">
+      <span class="ic" style="background: var(--background-neutral-secondary); color: var(--foreground-brand-primary)"><x-import component-from-global-scope="LoComm.Icon" name="heart" size="{{s18}}"></x-import></span>
+      <span class="tx"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">로콤 · 5분 전</span><span class="headline-2">새벽님이 호감을 보냈어요</span><span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">이름을 밝히고 보냈어요. 돌려주면 바로 대화할 수 있어요.</span></span>
+    </a>
+    <a class="noti" href="S17-inbox.dc.html" aria-label="힌트 호감 알림 열기">
+      <span class="ic" style="background: var(--background-neutral-secondary); color: var(--foreground-brand-primary)"><x-import component-from-global-scope="LoComm.Icon" name="star" size="{{s18}}"></x-import></span>
+      <span class="tx"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">로콤 · 12분 전</span><span class="headline-2">힌트가 담긴 호감이 왔어요</span><span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">누군지 짐작이 가면 그 사람에게 호감을 보내 보세요.</span></span>
+    </a>
+    <div class="noti">
+      <span class="ic" style="background: var(--background-neutral-secondary); color: var(--foreground-brand-primary)"><x-import component-from-global-scope="LoComm.Icon" name="compass" size="{{s18}}"></x-import></span>
+      <span class="tx"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">로콤 · 진행 중</span><span class="headline-2">주변 감지 중</span><span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">켜 둔 동안만 주변 사람에게 보여요.</span></span>
+      <a class="noti-off" href="S06-home-off.dc.html" style="align-self: center; text-decoration: none"><span class="label-1-normal" style="font-weight: 600; color: var(--foreground-brand-primary); padding: var(--space-8)">끄기</span></a>
+    </div>
+    <a class="noti" href="S06-home-off.dc.html" aria-label="감지 자동 꺼짐 알림 열기">
+      <span class="ic" style="background: var(--background-neutral-secondary); color: var(--foreground-neutral-tertiary)"><x-import component-from-global-scope="LoComm.Icon" name="clock" size="{{s18}}"></x-import></span>
+      <span class="tx"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">로콤 · 어제</span><span class="headline-2">감지를 자동으로 껐어요</span><span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">2시간 동안 켜져 있어서 껐어요. 필요하면 다시 켜 주세요.</span></span>
+    </a>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return { s18: 18 }; }
+}
+</script>
+</body>
+</html>

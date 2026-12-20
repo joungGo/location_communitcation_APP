@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S16 의견·문의 보내기</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-ibtn{text-decoration:none}
+textarea.memo{box-sizing:border-box;width:100%;min-height:200px;resize:none;padding:var(--space-12) var(--space-16);border:0;border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--line-neutral-secondary);font:inherit;color:inherit;background:transparent}
+textarea.memo:focus{outline:none;box-shadow:inset 0 0 0 2px var(--surface-brand-primary)}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8)">
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S16-me.dc.html" aria-label="뒤로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+    <h1 class="headline-1" style="margin: 0">의견·문의 보내기</h1>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-8) var(--space-20) var(--space-20)">
+    <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+      <span class="label-1-normal" style="font-weight: 600">유형</span>
+      <x-import component-from-global-scope="LoComm.SegmentedControl" items="{{types}}" value="{{type}}" onChange="{{setType}}" label="유형" size="medium"></x-import>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: var(--space-8)">
+      <span class="label-1-normal" style="font-weight: 600">내용</span>
+      <textarea class="memo body-2-normal" maxlength="1000" placeholder="{{ph}}" value="{{text}}" onInput="{{onText}}"></textarea>
+      <span class="caption-1" style="align-self: flex-end; color: var(--foreground-neutral-tertiary)">{{len}} / 1000</span>
+    </label>
+    <div style="display: flex; gap: var(--space-8); align-items: flex-start; color: var(--foreground-neutral-tertiary)">
+      <x-import component-from-global-scope="LoComm.Icon" name="circleInfoFill" size="{{s16}}"></x-import>
+      <span class="caption-1">앱 버전(1.0.0)과 기기 정보(Android 14)가 함께 가요. 답장은 아직 앱에서 드리지 못해요. 특정 사람 문제는 신고하기를 이용해 주세요.</span>
+    </div>
+  </div>
+  <div style="flex: none; padding: var(--space-12) var(--space-20) var(--space-24)">
+    <x-import component-from-global-scope="LoComm.Button" variant="solid" color="primary" size="large" full-width="{{ true }}" disabled="{{off}}" onClick="{{send}}">보내기</x-import>
+  </div>
+  <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: var(--space-20); right: var(--space-20); bottom: 96px"><x-import component-from-global-scope="LoComm.Toast">보내 주셔서 고마워요. 꼼꼼히 읽어 볼게요.</x-import></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { type: 'bug', text: '', done: false }; }
+  renderVals() {
+    const s = this.state;
+    const ph = { bug: '어떤 화면에서 무엇이 불편했나요?', idea: '있으면 좋겠는 기능을 알려 주세요.', etc: '자유롭게 적어 주세요.' }[s.type];
+    return {
+      s16: 16,
+      types: [{ value: 'bug', label: '불편한 점' }, { value: 'idea', label: '건의' }, { value: 'etc', label: '기타' }],
+      type: s.type, setType: (v) => this.setState({ type: v }), ph,
+      text: s.text, len: s.text.length, onText: (e) => this.setState({ text: e.target.value.slice(0, 1000), done: false }),
+      off: s.text.trim().length < 2,
+      send: () => this.setState({ text: '', done: true }), done: s.done
+    };
+  }
+}
+</script>
+</body>
+</html>

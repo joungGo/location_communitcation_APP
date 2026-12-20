@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S12 채팅방</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+.menu button{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;padding:12px 16px;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.menu button:hover,.menu a:hover{background:var(--surface-neutral-tertiary)}
+.menu a{display:flex;align-items:center;gap:8px;padding:12px 16px;text-decoration:none;color:inherit}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8); box-shadow: inset 0 -1px 0 var(--line-neutral-tertiary)">
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S11-chats.dc.html" aria-label="대화 목록으로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+    <span style="width: 32px; height: 32px; flex: none; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s28}}"></x-import></span>
+    <h1 class="headline-2" style="flex-grow: 1; margin: 0 0 0 var(--space-4)">{{nick}}</h1>
+    <x-import component-from-global-scope="LoComm.IconButton" variant="normal" size="xlarge" icon="moreVertical" label="더보기" onClick="{{toggleMenu}}"></x-import>
+  </div>
+
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="menu body-2-normal" role="menu" style="position: absolute; z-index: 5; top: 52px; right: var(--space-8); width: 176px; padding: var(--space-4) 0; border-radius: var(--radius-12); background: var(--surface-elevated-primary); box-shadow: var(--shadow-strong)">
+      <button type="button" role="menuitem" onClick="{{askReveal}}"><x-import component-from-global-scope="LoComm.Icon" name="person" size="{{s18}}"></x-import>실명 공개</button>
+      <button type="button" role="menuitem" onClick="{{askLeave}}"><x-import component-from-global-scope="LoComm.Icon" name="arrowLeft" size="{{s18}}"></x-import>대화방 나가기</button>
+      <button type="button" role="menuitem" onClick="{{askBlock}}"><x-import component-from-global-scope="LoComm.Icon" name="close" size="{{s18}}"></x-import>차단하기</button>
+      <a href="S14-report.dc.html" role="menuitem" class="menulink" style="color: var(--foreground-negative-strong)"><x-import component-from-global-scope="LoComm.Icon" name="flag" size="{{s18}}"></x-import>신고하기</a>
+    </div>
+  </sc-if>
+
+  <div class="scroll" style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16) var(--space-16)">
+    <sc-if value="{{isEmpty}}" hint-placeholder-val="{{ true }}">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-12); padding: 0 var(--space-8); text-align: center">
+        <span style="width: 72px; height: 72px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s64}}"></x-import></span>
+        <span class="headline-1">하늘님과 서로 호감이에요</span>
+        <span class="body-2-reading" style="color: var(--foreground-neutral-tertiary)">먼저 인사해 보세요. 아래 문장을 누르면 입력창에 들어가요.</span>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-8); margin-top: var(--space-8)">
+          <sc-for list="{{suggests}}" as="sg" hint-placeholder-count="3">
+            <x-import component-from-global-scope="LoComm.Chip" size="medium" variant="outlined" onClick="{{sg.use}}">{{sg.text}}</x-import>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{hasMsgs}}" hint-placeholder-val="{{ false }}">
+      <span class="caption-1" style="align-self: center; padding: var(--space-4) var(--space-10); border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-tertiary)">12월 19일 · 서로 호감이 됐어요</span>
+      <sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
+        <sc-if value="{{m.sys}}" hint-placeholder-val="{{ false }}">
+          <span class="caption-1" style="align-self: center; text-align: center; padding: var(--space-6) var(--space-12); border-radius: var(--radius-10); background: var(--surface-brand-subtle); color: var(--foreground-brand-primary)">{{m.text}}</span>
+        </sc-if>
+        <sc-if value="{{m.mine}}" hint-placeholder-val="{{ false }}">
+          <div style="align-self: flex-end; display: flex; align-items: flex-end; gap: var(--space-6); max-width: 82%">
+            <sc-if value="{{m.failed}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{m.retry}}" aria-label="다시 보내기" style="flex: none; display: inline-flex; align-items: center; gap: var(--space-2); border: 0; background: transparent; padding: 0; cursor: pointer; color: var(--foreground-negative-strong); font: inherit; font-size: 11px; font-weight: 600"><x-import component-from-global-scope="LoComm.Icon" name="refresh" size="{{s14}}"></x-import>다시 보내기</button>
+            </sc-if>
+            <sc-if value="{{m.ok}}" hint-placeholder-val="{{ true }}">
+              <span class="caption-2" style="flex: none; color: var(--foreground-neutral-tertiary)">{{m.time}}</span>
+            </sc-if>
+            <span class="body-2-reading" style="padding: var(--space-10) var(--space-14); border-radius: var(--radius-16) var(--radius-4) var(--radius-16) var(--radius-16); background: {{m.bg}}; color: var(--static-white)">{{m.text}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{m.theirs}}" hint-placeholder-val="{{ true }}">
+          <div style="align-self: flex-start; display: flex; align-items: flex-end; gap: var(--space-6); max-width: 82%">
+            <span class="body-2-reading" style="padding: var(--space-10) var(--space-14); border-radius: var(--radius-4) var(--radius-16) var(--radius-16) var(--radius-16); background: var(--background-neutral-secondary)">{{m.text}}</span>
+            <span class="caption-2" style="flex: none; color: var(--foreground-neutral-tertiary)">{{m.time}}</span>
+          </div>
+        </sc-if>
+      </sc-for>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{isClosed}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: none; display: flex; align-items: center; justify-content: center; gap: var(--space-6); padding: var(--space-16) var(--space-20) var(--space-32); background: var(--background-neutral-secondary); color: var(--foreground-neutral-tertiary)">
+      <x-import component-from-global-scope="LoComm.Icon" name="lock" size="{{s16}}"></x-import><span class="label-1-normal">대화가 닫혀서 메시지를 보낼 수 없어요.</span>
+    </div>
+  </sc-if>
+  <sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+  <div style="flex: none; display: flex; align-items: center; gap: var(--space-8); padding: var(--space-8) var(--space-12) var(--space-24); box-shadow: inset 0 1px 0 var(--line-neutral-tertiary)">
+    <div style="flex-grow: 1; min-width: 0">
+      <x-import component-from-global-scope="LoComm.TextField" size="medium" placeholder="메시지를 입력해 주세요." value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKey}}" status="{{draftStatus}}" helper-text="{{draftHelp}}" aria-label="메시지"></x-import>
+    </div>
+    <x-import component-from-global-scope="LoComm.IconButton" variant="solid" size="medium" icon="send" label="보내기" disabled="{{noDraft}}" onClick="{{send}}"></x-import>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{revealAsk}}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="LoComm.Dialog" open="{{ true }}" title="{{revealTitle}}" confirm-label="공개" cancel-label="취소" onConfirm="{{confirmReveal}}" onCancel="{{closeAll}}" onDismiss="{{closeAll}}">
+      <div style="display: flex; flex-direction: column; gap: var(--space-12)">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+          <span class="headline-2" style="color: var(--foreground-neutral-primary)">김민준</span>
+          <span class="caption-1" style="display: inline-flex; align-items: center; gap: var(--space-4); color: var(--foreground-accent-green); font-weight: 600"><x-import component-from-global-scope="LoComm.Icon" name="circleCheckFill" size="{{s14}}" color="var(--foreground-positive-primary)"></x-import>본인인증 이름</span>
+        </div>
+        <span>가입할 때 본인인증한 이름이 그대로 가요. 직접 고칠 수 없어요. 이 대화방 상대에게만 보이고, 한 번 공개하면 되돌릴 수 없어요.</span>
+      </div>
+    </x-import>
+  </sc-if>
+  <sc-if value="{{blockAsk}}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="LoComm.Dialog" open="{{ true }}" title="{{blockTitle}}" confirm-label="차단" cancel-label="취소" destructive="{{ true }}" onConfirm="{{confirmBlock}}" onCancel="{{closeAll}}" onDismiss="{{closeAll}}">차단하면 서로 보이지 않고 대화도 닫혀요. 상대에게는 알리지 않아요.</x-import>
+  </sc-if>
+  <sc-if value="{{leaveAsk}}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="LoComm.Dialog" open="{{ true }}" title="대화방을 나갈까요?" confirm-label="나가기" cancel-label="취소" onConfirm="{{confirmLeave}}" onCancel="{{closeAll}}" onDismiss="{{closeAll}}">차단하지 않고 대화만 끝나요. 대화 내용은 내 목록에서 사라져요.</x-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["empty","active","closed"],"default":"empty"},"nick":{"editor":null,"default":"하늘"},"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const mode = props.mode ?? 'empty';
+    const active = mode === 'active' || mode === 'closed';
+    this.state = {
+      msgs: active ? [
+        { who: 'me', text: '안녕하세요! 아까 같은 자리에 있었죠?', time: '오후 11:44' },
+        { who: 'them', text: '네 맞아요. 먼저 말 걸어 줘서 고마워요.', time: '오후 11:46' },
+        { who: 'me', text: '보내 놓고 사실 엄청 떨렸어요.', time: '오후 11:46' },
+        { who: 'sys', text: '하늘님이 실명을 공개했어요: 김하늘 (본인인증 이름)' },
+        { who: 'them', text: '저도요. 다음에 커피 한잔 어때요?', time: '오후 11:48' },
+        { who: 'me', text: '좋아요! 이번 주 언제가 편해요?', time: mode === 'active' ? '' : '오후 11:49', failed: mode === 'active' }
+      ].concat(mode === 'closed' ? [{ who: 'sys', text: '대화가 닫혔어요.' }] : []) : [],
+      draft: '', menu: false, reveal: false, block: false, leave: false, closed: mode === 'closed'
+    };
+  }
+  now() { return '오후 11:50'; }
+  renderVals() {
+    const s = this.state;
+    const push = (text) => {
+      const t = String(text || '').trim();
+      if (!t) return;
+      this.setState({ msgs: s.msgs.concat([{ who: 'me', text: t, time: this.now() }]), draft: '' });
+    };
+    const lines = ['안녕하세요, 아까 같은 자리에 있었죠?', '반가워요. 인사하고 싶었어요.', '오늘 모임 어떠셨어요?'];
+    return {
+      s14: 14, s16: 16, s18: 18, s28: 28, s64: 64, nick: this.props.nick ?? '하늘',
+      isEmpty: s.msgs.length === 0, hasMsgs: s.msgs.length > 0,
+      msgs: s.msgs.map((m, i) => ({ ...m, mine: m.who === 'me', theirs: m.who === 'them', sys: m.who === 'sys',
+        failed: !!m.failed, ok: !m.failed,
+        bg: m.failed ? 'var(--surface-brand-strong)' : 'var(--surface-brand-primary)',
+        retry: () => { const next = s.msgs.slice(); next[i] = { ...m, failed: false, time: this.now() }; this.setState({ msgs: next }); } })),
+      isClosed: s.closed, isOpen: !s.closed,
+      draftStatus: String(s.draft).length > 1000 ? 'negative' : 'normal',
+      draftHelp: String(s.draft).length > 1000 ? '메시지는 1,000자까지 보낼 수 있어요.' : '',
+      suggests: lines.map((t) => ({ text: t, use: () => this.setState({ draft: t }) })),
+      draft: s.draft, noDraft: !String(s.draft).trim() || String(s.draft).length > 1000,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); push(s.draft); } },
+      send: () => push(s.draft),
+      menuOpen: s.menu, toggleMenu: () => this.setState({ menu: !s.menu }), closeMenu: () => this.setState({ menu: false }),
+      revealAsk: s.reveal, askReveal: () => this.setState({ menu: false, reveal: true }),
+      revealTitle: (this.props.nick ?? '하늘') + '님에게 실명을 공개할까요?',
+      blockTitle: (this.props.nick ?? '하늘') + '님을 차단할까요?',
+      confirmReveal: () => this.setState({ reveal: false, msgs: s.msgs.concat([{ who: 'sys', text: (this.props.nick ?? '하늘') + '님에게 실명을 공개했어요: 김민준 (본인인증 이름)' }]) }),
+      blockAsk: s.block, askBlock: () => this.setState({ menu: false, block: true }),
+      confirmBlock: () => this.setState({ block: false, closed: true, msgs: s.msgs.concat([{ who: 'sys', text: '차단했어요. 대화가 닫혔어요.' }]) }),
+      leaveAsk: s.leave, askLeave: () => this.setState({ menu: false, leave: true }),
+      confirmLeave: () => this.setState({ leave: false, closed: true, msgs: s.msgs.concat([{ who: 'sys', text: '대화방을 나갔어요.' }]) }),
+      closeAll: () => this.setState({ reveal: false, menu: false, block: false, leave: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

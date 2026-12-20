@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S16 내 정보</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-bnav__item,a.lc-cell{text-decoration:none}
+button.lc-cell{padding-left:0;padding-right:0}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; padding: 0 var(--space-20)">
+    <h1 class="heading-2" style="margin: 0">내 정보</h1>
+  </div>
+
+  <div class="scroll" style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-8) var(--space-20) var(--space-24)">
+    <div style="display: flex; align-items: center; gap: var(--space-16)">
+      <span style="width: 64px; height: 64px; flex: none; border-radius: 999px; background: var(--surface-brand-subtle); color: var(--foreground-brand-primary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s56}}"></x-import></span>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-4)">
+        <span style="display: flex; align-items: center; gap: var(--space-6)"><span class="headline-1">달무리</span><x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="outlined">남성</x-import></span>
+        <span class="caption-1" style="display: inline-flex; align-items: center; gap: var(--space-4); color: var(--foreground-accent-green); font-weight: 600"><x-import component-from-global-scope="LoComm.Icon" name="circleCheckFill" size="{{s14}}" color="var(--foreground-positive-primary)"></x-import>본인인증 완료</span>
+        <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">다른 사람에게는 사진, 닉네임, 성별만 보여요.</span>
+      </div>
+      <a class="lc-btn lc-btn--outlined lc-btn--assistive lc-btn--small" href="S04-profile.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">수정</span></span></a>
+    </div>
+
+    <section style="display: flex; flex-direction: column">
+      <h2 class="label-1-normal" style="margin: 0 0 var(--space-4); color: var(--foreground-neutral-tertiary)">본인인증 정보 · 나만 보여요</h2>
+      <x-import component-from-global-scope="LoComm.ListCell" title="실명" description="실명 공개를 고른 대화 상대에게만 보여요." trailing="김민준" divider="{{ true }}"></x-import>
+      <x-import component-from-global-scope="LoComm.ListCell" title="나이대" description="생년월일로 정해져 힌트에만 써요." trailing="20대 초반" divider="{{ true }}"></x-import>
+      <x-import component-from-global-scope="LoComm.ListCell" title="MBTI (힌트용)" trailing="ENFP" chevron="{{ true }}" href="S04-profile.dc.html"></x-import>
+    </section>
+
+    <section style="display: flex; flex-direction: column">
+      <h2 class="label-1-normal" style="margin: 0 0 var(--space-4); color: var(--foreground-neutral-tertiary)">알림</h2>
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-12) 0; box-shadow: inset 0 -1px 0 var(--line-neutral-tertiary)">
+        <span class="body-2-normal" style="font-weight: 500">서로 호감 알림</span>
+        <x-import component-from-global-scope="LoComm.Switch" checked="{{matchOn}}" onChange="{{setMatch}}" label="서로 호감 알림"></x-import>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-12) 0">
+        <span class="body-2-normal" style="font-weight: 500">새 메시지 알림</span>
+        <x-import component-from-global-scope="LoComm.Switch" checked="{{msgOn}}" onChange="{{setMsg}}" label="새 메시지 알림"></x-import>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column">
+      <h2 class="label-1-normal" style="margin: 0 0 var(--space-4); color: var(--foreground-neutral-tertiary)">안전과 도움</h2>
+      <x-import component-from-global-scope="LoComm.ListCell" title="차단 목록" trailing="2명" chevron="{{ true }}" divider="{{ true }}" href="S16-blocked.dc.html"></x-import>
+      <x-import component-from-global-scope="LoComm.ListCell" title="의견·문의 보내기" description="불편한 점이나 바라는 점을 알려 주세요." chevron="{{ true }}" divider="{{ true }}" href="S16-feedback.dc.html"></x-import>
+      <x-import component-from-global-scope="LoComm.ListCell" title="이용약관" chevron="{{ true }}" divider="{{ true }}" onClick="{{noop}}"></x-import>
+      <x-import component-from-global-scope="LoComm.ListCell" title="개인정보 처리방침" chevron="{{ true }}" onClick="{{noop}}"></x-import>
+    </section>
+
+    <div style="display: flex; gap: var(--space-24); padding-top: var(--space-8)">
+      <x-import component-from-global-scope="LoComm.TextButton" color="assistive" size="small">로그아웃</x-import>
+      <x-import component-from-global-scope="LoComm.TextButton" color="assistive" size="small" onClick="{{askLeave}}">탈퇴하기</x-import>
+    </div>
+  </div>
+
+  <nav class="lc-bnav" aria-label="주요 메뉴" style="flex: none">
+    <div class="lc-bnav__row">
+      <a class="lc-bnav__item" href="S07-home-on.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="home"></x-import></span><span class="lc-bnav__label">주변</span></a>
+      <a class="lc-bnav__item" href="S11-chats.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="bubble"></x-import></span><span class="lc-bnav__label">대화</span></a>
+      <a class="lc-bnav__item is-active" aria-current="page" href="S16-me.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="personFill"></x-import></span><span class="lc-bnav__label">내 정보</span></a>
+    </div>
+    <div class="lc-bnav__safe"></div>
+  </nav>
+
+  <sc-if value="{{leaving}}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="LoComm.Dialog" open="{{ true }}" title="로콤을 탈퇴할까요?" confirm-label="탈퇴" cancel-label="취소" destructive="{{ true }}" onConfirm="{{closeLeave}}" onCancel="{{closeLeave}}" onDismiss="{{closeLeave}}">프로필, 호감, 매칭, 대화가 모두 지워지고 카카오 연결도 끊겨요. 되돌릴 수 없어요.</x-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { match: true, msg: true, leave: false }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      s14: 14, s56: 56, noop: () => {},
+      matchOn: s.match, msgOn: s.msg,
+      setMatch: (v) => this.setState({ match: v }), setMsg: (v) => this.setState({ msg: v }),
+      leaving: s.leave, askLeave: () => this.setState({ leave: true }), closeLeave: () => this.setState({ leave: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

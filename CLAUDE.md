@@ -4,6 +4,7 @@
 
 - `android/`: Kotlin + Jetpack Compose 앱. 독립 Gradle 빌드라 `android/` 안에서 `./gradlew`를 실행한다.
 - `server/`: Spring Boot(Kotlin) API. 마찬가지로 `server/` 안에서 `./gradlew`를 실행한다.
+- `design/`: 화면·토큰 기준. UI 작업 전에 `design/design.md`를 읽는다. 색·글자는 `LoCommTheme`의 시맨틱 이름만 쓴다.
 
 ## 명령
 

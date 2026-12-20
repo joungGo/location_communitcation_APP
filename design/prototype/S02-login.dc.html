@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S02 로그인</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--space-48); padding: 0 var(--space-24)">
+    <div aria-hidden="true" style="position: relative; height: 220px">
+      <div style="position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 999px; border: 1px dashed var(--line-neutral-primary)"></div>
+      <div style="position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 999px; border: 1px dashed var(--line-brand-primary)"></div>
+      <div style="position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 999px; background: var(--surface-brand-primary); color: var(--static-white); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-strong)">
+        <x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s32}}"></x-import>
+      </div>
+      <div style="position: absolute; left: 34px; top: 22px; width: 48px; height: 48px; border-radius: 999px; background: var(--background-neutral-secondary); box-shadow: var(--shadow-emphasize); color: var(--foreground-neutral-tertiary); display: flex; align-items: center; justify-content: center">
+        <x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s24}}"></x-import>
+      </div>
+      <div style="position: absolute; right: 30px; top: 60px; width: 40px; height: 40px; border-radius: 999px; background: var(--background-neutral-secondary); box-shadow: var(--shadow-emphasize); color: var(--foreground-neutral-tertiary); display: flex; align-items: center; justify-content: center">
+        <x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s20}}"></x-import>
+      </div>
+      <div style="position: absolute; left: 62px; bottom: 14px; width: 40px; height: 40px; border-radius: 999px; background: var(--background-neutral-secondary); box-shadow: var(--shadow-emphasize); color: var(--foreground-neutral-tertiary); display: flex; align-items: center; justify-content: center">
+        <x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s20}}"></x-import>
+      </div>
+      <div style="position: absolute; right: 70px; bottom: 0; width: 48px; height: 48px; border-radius: 999px; background: var(--background-neutral-secondary); box-shadow: var(--shadow-emphasize); color: var(--foreground-neutral-tertiary); display: flex; align-items: center; justify-content: center">
+        <x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s24}}"></x-import>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: var(--space-12); text-align: center">
+      <h1 class="display-3" style="margin: 0">로콤</h1>
+      <p class="body-1-reading" style="margin: 0; color: var(--foreground-neutral-secondary)">같은 공간에 있는 사람에게<br>조용히 마음을 전해요.</p>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-24) var(--space-20) var(--space-32)">
+    <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S03-age-terms.dc.html"><span class="lc-btn__content"><x-import component-from-global-scope="LoComm.Icon" name="message" size="{{s20}}"></x-import><span class="lc-btn__label">카카오로 시작하기</span></span></a>
+    <p class="caption-1" style="margin: 0; text-align: center; color: var(--foreground-neutral-tertiary)">카카오에서는 닉네임과 프로필 사진만 받아요.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { s20: 20, s24: 24, s32: 32 };
+  }
+}
+</script>
+</body>
+</html>

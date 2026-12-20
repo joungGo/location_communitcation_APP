@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S10 매칭 화면</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-40); padding: 0 var(--space-24); background: var(--surface-brand-subtle)">
+    <div aria-hidden="true" style="position: relative; width: 240px; height: 140px">
+      <span style="position: absolute; left: 10px; top: 10px; width: 120px; height: 120px; border-radius: 999px; background: var(--background-neutral-secondary); box-shadow: 0 0 0 4px var(--background-neutral-primary), var(--shadow-emphasize); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s104}}"></x-import></span>
+      <span style="position: absolute; right: 10px; top: 10px; width: 120px; height: 120px; border-radius: 999px; background: var(--background-neutral-secondary); box-shadow: 0 0 0 4px var(--background-neutral-primary), var(--shadow-emphasize); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s104}}"></x-import></span>
+      <span style="position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 999px; background: var(--surface-brand-primary); color: var(--static-white); box-shadow: 0 0 0 4px var(--background-neutral-primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s28}}"></x-import></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: var(--space-12); text-align: center">
+      <h1 class="title-2" style="margin: 0">서로 호감이에요</h1>
+      <p class="body-1-reading" style="margin: 0; color: var(--foreground-neutral-secondary)"><strong style="color: var(--foreground-neutral-primary)">하늘</strong>님도 나에게 호감을 보냈어요.<br>떨어져 있어도 대화를 이어 갈 수 있어요.</p>
+    </div>
+  </div>
+  <div style="flex: none; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-24) var(--space-20) var(--space-32)">
+    <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S12-chat.dc.html"><span class="lc-btn__content"><x-import component-from-global-scope="LoComm.Icon" name="bubbleFill" size="{{s20}}"></x-import><span class="lc-btn__label">대화 시작</span></span></a>
+    <a class="lc-btn lc-btn--solid lc-btn--assistive lc-btn--large lc-btn--full" href="S11-chats.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">나중에</span></span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return { s20: 20, s28: 28, s104: 104 }; }
+}
+</script>
+</body>
+</html>

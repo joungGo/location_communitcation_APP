@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S17 받은 호감함</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8)">
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S07-home-on.dc.html" aria-label="뒤로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+    <h1 class="headline-1" style="margin: 0">받은 호감함</h1>
+  </div>
+
+  <div class="scroll" style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-32); padding: var(--space-8) var(--space-20) var(--space-32)">
+    <div style="display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+      <x-import component-from-global-scope="LoComm.Icon" name="eyeSlash" size="{{s18}}" color="var(--foreground-neutral-tertiary)"></x-import>
+      <span class="label-1-reading" style="color: var(--foreground-neutral-secondary)">완전 익명 호감은 여기 없고, 홈의 숫자로만 보여요.</span>
+    </div>
+
+    <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+    <section style="display: flex; flex-direction: column; gap: var(--space-12)">
+      <h2 class="headline-2" style="margin: 0">이름을 밝힌 호감 <span style="color: var(--foreground-brand-primary)">1</span></h2>
+      <div style="display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); border-radius: var(--radius-16); box-shadow: inset 0 0 0 1px var(--line-neutral-secondary)">
+        <div style="display: flex; align-items: center; gap: var(--space-12)">
+          <span style="width: 52px; height: 52px; flex: none; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s44}}"></x-import></span>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-2)">
+            <span style="display: flex; align-items: center; gap: var(--space-6)"><span class="headline-2">산책러</span><x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="outlined">남성</x-import></span>
+            <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">12월 19일 · 6일 남음</span>
+          </div>
+          <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-large" href="S14-report.dc.html" aria-label="산책러님 신고하기"><x-import component-from-global-scope="LoComm.Icon" name="flag" size="{{s20}}"></x-import></a>
+        </div>
+        <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--medium lc-btn--full" href="S10-match.dc.html"><span class="lc-btn__content"><x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s18}}"></x-import><span class="lc-btn__label">호감 돌려주기</span></span></a>
+        <span class="caption-1" style="margin-top: calc(var(--space-8) * -1); text-align: center; color: var(--foreground-neutral-tertiary)">돌려주면 바로 이어지고, 하루 3명 한도에 들어가지 않아요.</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-12)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+        <h2 class="headline-2" style="margin: 0">힌트를 담은 호감 <span style="color: var(--foreground-brand-primary)">2</span></h2>
+        <span class="label-1-reading" style="font-weight: 400; color: var(--foreground-neutral-tertiary)">직접 답할 수는 없어요. 짐작 가는 사람에게 호감을 보내서 맞으면 이어져요.</span>
+      </div>
+      <sc-for list="{{hints}}" as="h" hint-placeholder-count="2">
+        <div style="display: flex; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-16); background: var(--background-neutral-secondary)">
+          <span style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: var(--surface-brand-subtle); color: var(--foreground-brand-primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="star" size="{{s20}}"></x-import></span>
+          <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+            <span class="headline-2">{{h.hint}}</span>
+            <sc-if value="{{h.where}}" hint-placeholder-val="{{ false }}">
+              <span class="label-1-normal" style="display: inline-flex; align-items: center; gap: var(--space-4); color: var(--foreground-neutral-secondary)"><x-import component-from-global-scope="LoComm.Icon" name="location" size="{{s14}}"></x-import>{{h.where}}</span>
+            </sc-if>
+            <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{h.meta}}</span>
+          </div>
+        </div>
+      </sc-for>
+      <a class="lc-btn lc-btn--outlined lc-btn--primary lc-btn--medium lc-btn--full" href="S07-home-on.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">주변 사람 보러 가기</span></span></a>
+    </section>
+    </sc-if>
+    <sc-if value="{{noItems}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-12); padding: var(--space-64) var(--space-16) 0; text-align: center">
+        <span style="width: 64px; height: 64px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-tertiary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="mail" size="{{s32}}"></x-import></span>
+        <span class="headline-2">아직 받은 호감이 없어요</span>
+        <span class="body-2-reading" style="color: var(--foreground-neutral-tertiary)">이름이나 힌트를 담은 호감이 오면 여기에 모여요.</span>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["normal","empty"],"default":"normal"},"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      s14: 14, s18: 18, s20: 20, s32: 32, s44: 44,
+      hasItems: (this.props.state ?? 'normal') !== 'empty', noItems: this.props.state === 'empty',
+      hints: [
+        { hint: '20대 초반 · 익명', where: '', meta: '12월 19일 받음 · 6일 남음' },
+        { hint: '오늘 검정 상의 · 익명', where: '오후 9:40 · 연남동 OO호프', meta: '12월 18일 받음 · 5일 남음' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

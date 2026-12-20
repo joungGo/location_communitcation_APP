@@ -1,0 +1,435 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T14:20:00Z"
+ },
+ "title": "LoComm 4단계 프로토타입",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S01 익명 규칙 안내",
+   "is_interactive": true
+  },
+  "S02-login.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S02 로그인",
+   "is_interactive": true
+  },
+  "S03-age-terms.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S03 본인인증·약관",
+   "is_interactive": true
+  },
+  "S04-profile.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S04 프로필 만들기",
+   "is_interactive": true
+  },
+  "S05-permission.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S05 권한 안내",
+   "is_interactive": true
+  },
+  "S06-home-off.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S06 홈: 감지 꺼짐",
+   "is_interactive": true
+  },
+  "S07-home-on.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S07 홈: 감지 중 (숫자 보임)",
+   "is_interactive": true
+  },
+  "S08-profile-sheet.dc.html": {
+   "x": 3080,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S08 프로필 시트",
+   "is_interactive": true
+  },
+  "S09-like-sheet.dc.html": {
+   "x": 3520,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S09 호감 보내기 시트",
+   "is_interactive": true
+  },
+  "S07-hidden.dc.html": {
+   "x": 0,
+   "y": 1180,
+   "w": 360,
+   "h": 800,
+   "title": "S07 상태: 주변 5명 미만",
+   "is_interactive": true
+  },
+  "S07-zero.dc.html": {
+   "x": 440,
+   "y": 1180,
+   "w": 360,
+   "h": 800,
+   "title": "S07 상태: 받은 호감 0",
+   "is_interactive": true
+  },
+  "S07-nobody.dc.html": {
+   "x": 880,
+   "y": 1180,
+   "w": 360,
+   "h": 800,
+   "title": "S07 상태: 주변 0명",
+   "is_interactive": true
+  },
+  "S07-searching.dc.html": {
+   "x": 1320,
+   "y": 1180,
+   "w": 360,
+   "h": 800,
+   "title": "S07 상태: 찾는 중",
+   "is_interactive": true
+  },
+  "S17-inbox.dc.html": {
+   "x": 1760,
+   "y": 1180,
+   "w": 360,
+   "h": 800,
+   "title": "S17 받은 호감함",
+   "is_interactive": true
+  },
+  "S13-sent.dc.html": {
+   "x": 2200,
+   "y": 1180,
+   "w": 360,
+   "h": 800,
+   "title": "S13 보낸 호감",
+   "is_interactive": true
+  },
+  "H3-push.dc.html": {
+   "x": 0,
+   "y": 2360,
+   "w": 360,
+   "h": 800,
+   "title": "시스템 알림 모음",
+   "is_interactive": true
+  },
+  "S10-match.dc.html": {
+   "x": 440,
+   "y": 2360,
+   "w": 360,
+   "h": 800,
+   "title": "S10 매칭 화면",
+   "is_interactive": true
+  },
+  "S12-chat.dc.html": {
+   "x": 880,
+   "y": 2360,
+   "w": 360,
+   "h": 800,
+   "title": "S12 채팅방 (빈 대화)",
+   "is_interactive": true
+  },
+  "S12-chat-active.dc.html": {
+   "x": 1320,
+   "y": 2360,
+   "w": 360,
+   "h": 800,
+   "title": "S12 채팅방 (대화 중)",
+   "is_interactive": true
+  },
+  "S11-chats.dc.html": {
+   "x": 1760,
+   "y": 2360,
+   "w": 360,
+   "h": 800,
+   "title": "S11 대화 목록",
+   "is_interactive": true
+  },
+  "S16-me.dc.html": {
+   "x": 2200,
+   "y": 2360,
+   "w": 360,
+   "h": 800,
+   "title": "S16 내 정보",
+   "is_interactive": true
+  },
+  "S03-minor.dc.html": {
+   "x": 0,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S03 상태: 만 19세 미만",
+   "is_interactive": true
+  },
+  "S05-denied.dc.html": {
+   "x": 440,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S05 상태: 권한 거절",
+   "is_interactive": true
+  },
+  "S08-sent.dc.html": {
+   "x": 880,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S08 상태: 이미 보냄",
+   "is_interactive": true
+  },
+  "S08-limit.dc.html": {
+   "x": 1320,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S08 상태: 오늘 횟수 다 씀",
+   "is_interactive": true
+  },
+  "S08-away.dc.html": {
+   "x": 1760,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S08 상태: 범위를 벗어남",
+   "is_interactive": true
+  },
+  "S12-chat-closed.dc.html": {
+   "x": 2200,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S12 상태: 닫힌 대화",
+   "is_interactive": true
+  },
+  "S11-empty.dc.html": {
+   "x": 2640,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S11 상태: 매칭 없음",
+   "is_interactive": true
+  },
+  "S17-empty.dc.html": {
+   "x": 3080,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S17 상태: 빈 받은 호감함",
+   "is_interactive": true
+  },
+  "S06-code.dc.html": {
+   "x": 0,
+   "y": 4720,
+   "w": 360,
+   "h": 800,
+   "title": "S06 모임 코드 (F13)",
+   "is_interactive": true
+  },
+  "S14-report.dc.html": {
+   "x": 440,
+   "y": 4720,
+   "w": 360,
+   "h": 800,
+   "title": "S14 신고하기",
+   "is_interactive": true
+  },
+  "S16-blocked.dc.html": {
+   "x": 880,
+   "y": 4720,
+   "w": 360,
+   "h": 800,
+   "title": "S16 차단 목록",
+   "is_interactive": true
+  },
+  "S16-feedback.dc.html": {
+   "x": 1320,
+   "y": 4720,
+   "w": 360,
+   "h": 800,
+   "title": "S16 의견·문의 보내기",
+   "is_interactive": true
+  },
+  "F17-survey.dc.html": {
+   "x": 1760,
+   "y": 4720,
+   "w": 360,
+   "h": 800,
+   "title": "F17 2주 뒤 종료 질문",
+   "is_interactive": true
+  },
+  "X-suspended.dc.html": {
+   "x": 2200,
+   "y": 4720,
+   "w": 360,
+   "h": 800,
+   "title": "이용 정지 안내 (F12)",
+   "is_interactive": true
+  },
+  "A-admin.dc.html": {
+   "x": 0,
+   "y": 5900,
+   "w": 1280,
+   "h": 900,
+   "title": "관리자 웹 A01~A05",
+   "is_interactive": true
+  },
+  "S07-lounge.dc.html": {
+   "x": 3960,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S07 라운지 보기 + 호감 흐름",
+   "is_interactive": true
+  },
+  "S07-lounge-few.dc.html": {
+   "x": 3520,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S07 라운지: 10명 미만 (호감 흐름 숨김)",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "S02-login.dc.html",
+  "S03-age-terms.dc.html",
+  "S04-profile.dc.html",
+  "S05-permission.dc.html",
+  "S06-home-off.dc.html",
+  "S07-home-on.dc.html",
+  "S08-profile-sheet.dc.html",
+  "S09-like-sheet.dc.html",
+  "S07-hidden.dc.html",
+  "S07-zero.dc.html",
+  "S07-nobody.dc.html",
+  "S07-searching.dc.html",
+  "S17-inbox.dc.html",
+  "S13-sent.dc.html",
+  "H3-push.dc.html",
+  "S10-match.dc.html",
+  "S12-chat.dc.html",
+  "S12-chat-active.dc.html",
+  "S11-chats.dc.html",
+  "S16-me.dc.html",
+  "S07-lounge.dc.html",
+  "S03-minor.dc.html",
+  "S05-denied.dc.html",
+  "S08-sent.dc.html",
+  "S08-limit.dc.html",
+  "S08-away.dc.html",
+  "S12-chat-closed.dc.html",
+  "S11-empty.dc.html",
+  "S17-empty.dc.html",
+  "S06-code.dc.html",
+  "S14-report.dc.html",
+  "S16-blocked.dc.html",
+  "S16-feedback.dc.html",
+  "F17-survey.dc.html",
+  "X-suspended.dc.html",
+  "A-admin.dc.html",
+  "S07-lounge-few.dc.html"
+ ],
+ "notes": {
+  "h1": {
+   "x": 0,
+   "y": -280,
+   "text": "H1 · 익명이 확실하면 첫 호감을 보낸다",
+   "kind": "title1",
+   "maxW": 3880
+  },
+  "h2": {
+   "x": 0,
+   "y": 900,
+   "text": "H2 · 받은 숫자는 설레지만 누군지는 들키지 않는다",
+   "kind": "title1",
+   "maxW": 2560
+  },
+  "h3": {
+   "x": 0,
+   "y": 2080,
+   "text": "H3 · 서로 호감이면 첫 대화가 쉽다",
+   "kind": "title1",
+   "maxW": 2560
+  },
+  "guide": {
+   "x": -520,
+   "y": 0,
+   "w": 400,
+   "size": "m",
+   "fill": "blue",
+   "text": "보는 법\n\n• 화면마다 Play(재생)를 누르면 실제처럼 눌러 볼 수 있어요. S01부터 시작하면 가입 → 감지 → 호감 보내기까지 이어져요.\n• 줄마다 기획서의 가설 하나(H1~H3)를 확인하는 흐름이에요.\n• 사진은 아직 없어서 사람 모양 아이콘으로 대신했어요.\n• 문구는 모두 기획서의 제안 문구이고 바꿀 수 있어요. 글자를 두 번 눌러 고쳐 주세요."
+  },
+  "todo": {
+   "x": -520,
+   "y": 1180,
+   "w": 400,
+   "size": "m",
+   "fill": "orange",
+   "text": "이 프로토타입에서 뺀 것\n\n• 카카오 로그인 버튼과 PASS 인증 창은 실제 출시 땐 각 회사 화면·가이드를 따라요. 여기선 자리만 잡았어요."
+  },
+  "h4": {
+   "x": 0,
+   "y": 3260,
+   "text": "예외 상태 · 기획서의 '상태와 예외' 열",
+   "kind": "title1",
+   "maxW": 3480
+  },
+  "h5": {
+   "x": 0,
+   "y": 4440,
+   "text": "안전·계정·운영 화면",
+   "kind": "title1",
+   "maxW": 2600
+  },
+  "h6": {
+   "x": 0,
+   "y": 5620,
+   "text": "관리자 웹 (컴퓨터 브라우저)",
+   "kind": "title1",
+   "maxW": 2600
+  },
+  "mapnote": {
+   "x": 4400,
+   "y": 0,
+   "w": 400,
+   "size": "m",
+   "fill": "purple",
+   "text": "보기 방식은 '라운지'예요 (2026-12-20 결정)\n\n• 지금 공간을 라운지 그림으로 그리고, 감지된 사람을 테이블·소파에 무작위로 앉혀요. 신호 세기·방향은 쓰지 않고, 열 때마다 다시 섞어요. 위치 권한이 필요 없어요.\n• 아래 카드는 이 공간의 호감 흐름이에요. 공간 전체 합계만, 10명 이상일 때만, 몇 분씩 모아서 보여 줘요.\n• 모임 코드로 켜면 간판에 공간 이름이 떠요 (Tweaks의 sign).\n• 다른 사람의 실제 위치는 보여 주지 않아요. 매칭 후 서로 찾기는 다음 버전이에요."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "LoComm",
+   "namespace": "locomm",
+   "artifact": "https://claude.ai/artifact/LacDEjfdPQHKqVQ9Nq3gbD",
+   "version": "1797677704-177d",
+   "copiedAt": "2026-12-19T14:20:00Z"
+  }
+ ]
+}

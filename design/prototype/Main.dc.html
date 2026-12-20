@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S01 익명 규칙 안내</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn{text-decoration:none}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line-neutral-primary);cursor:pointer}
+.dots button[aria-current="true"]{width:20px;background:var(--surface-brand-primary)}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-20)">
+    <span class="headline-2" style="font-weight: 700; letter-spacing: -0.01em">로콤</span>
+    <a class="lc-tbtn lc-tbtn--assistive lc-tbtn--medium" href="S02-login.dc.html"><span>건너뛰기</span></a>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-40); padding: 0 var(--space-24)">
+    <div style="position: relative; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center">
+      <div style="position: absolute; inset: 0; border-radius: 999px; background: var(--surface-brand-subtle)"></div>
+      <div style="position: absolute; inset: 32px; border-radius: 999px; background: var(--surface-brand-subtle)"></div>
+      <div style="position: relative; width: 88px; height: 88px; border-radius: 999px; background: var(--surface-brand-primary); color: var(--static-white); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-strong)">
+        <x-import component-from-global-scope="LoComm.Icon" name="{{slide.icon}}" size="{{big}}"></x-import>
+      </div>
+    </div>
+
+    <sc-if value="{{p0}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: var(--space-12); text-align: center">
+        <h1 class="title-3" style="margin: 0">근처 사람에게<br>호감을 보내요</h1>
+        <p class="body-1-reading" style="margin: 0; color: var(--foreground-neutral-secondary)">감지를 켠 동안 같은 공간에 있는 사람이 보여요. 완전 익명으로 보내면 상대는 누가 보냈는지 몰라요.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{p1}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: var(--space-12); text-align: center">
+        <h1 class="title-3" style="margin: 0">이름을 밝힐지, 숨길지,<br>힌트만 줄지 내가 골라요</h1>
+        <p class="body-1-reading" style="margin: 0; color: var(--foreground-neutral-secondary)">완전 익명, 이름 공개, 익명+힌트 중 하나로 보내요. 얼마나 드러낼지는 보내는 사람이 정해요.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{p2}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: var(--space-12); text-align: center">
+        <h1 class="title-3" style="margin: 0">서로 보내면<br>대화가 열려요</h1>
+        <p class="body-1-reading" style="margin: 0; color: var(--foreground-neutral-secondary)">두 사람이 서로 호감을 보내면 그때 1:1 대화를 시작할 수 있어요. 한쪽만 보냈다면 아무 일도 일어나지 않아요.</p>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-24); padding: var(--space-24) var(--space-20) var(--space-32)">
+    <div class="dots" style="display: flex; gap: var(--space-6)" aria-label="안내 3장 중">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+        <button type="button" aria-label="{{d.label}}" aria-current="{{d.current}}" onClick="{{d.go}}"></button>
+      </sc-for>
+    </div>
+    <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+      <div style="width: 100%">
+        <x-import component-from-global-scope="LoComm.Button" size="large" full-width="{{ true }}" onClick="{{next}}">다음</x-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{p2}}" hint-placeholder-val="{{ false }}">
+      <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S02-login.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">시작하기</span></span></a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { page: 0 }; }
+  renderVals() {
+    const page = this.state.page;
+    const icons = ['heartFill', 'eyeSlash', 'bubbleFill'];
+    return {
+      big: 44,
+      slide: { icon: icons[page] },
+      p0: page === 0, p1: page === 1, p2: page === 2,
+      notLast: page < 2,
+      next: () => this.setState({ page: Math.min(2, page + 1) }),
+      dots: [0, 1, 2].map((i) => ({ label: (i + 1) + '번째 안내', current: i === page ? 'true' : 'false', go: () => this.setState({ page: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S04 프로필 만들기</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+.photo{border:0;padding:0;cursor:pointer;font:inherit}
+.photo:focus-visible{outline:2px solid var(--foreground-brand-primary);outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8)">
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S03-age-terms.dc.html" aria-label="뒤로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+    <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">2/2</span>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-8) var(--space-20) 0">
+    <h1 class="title-3" style="margin: 0">나를 알아볼 만큼만<br>보여 줘요</h1>
+
+    <div style="display: flex; align-items: center; gap: var(--space-16)">
+      <button type="button" class="photo" onClick="{{togglePhoto}}" aria-label="{{photoLabel}}" style="position: relative; width: 88px; height: 88px; flex: none; border-radius: 999px; background: {{photoBg}}; color: {{photoFg}}; display: flex; align-items: center; justify-content: center">
+        <x-import component-from-global-scope="LoComm.Icon" name="{{photoIcon}}" size="{{s40}}"></x-import>
+        <span style="position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 999px; background: var(--background-neutral-primary); box-shadow: var(--shadow-emphasize); color: var(--foreground-neutral-secondary); display: flex; align-items: center; justify-content: center">
+          <x-import component-from-global-scope="LoComm.Icon" name="camera" size="{{s16}}"></x-import>
+        </span>
+      </button>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+        <span class="label-1-normal">사진 1장 <span style="color: var(--foreground-negative-strong)">*</span></span>
+        <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">얼굴이 보이는 사진이면 같은 공간에서 알아보기 쉬워요.</span>
+      </div>
+    </div>
+
+    <x-import component-from-global-scope="LoComm.TextField" label="닉네임" required="{{ true }}" placeholder="2~10자로 입력해 주세요." value="{{nick}}" onChange="{{onNick}}" status="{{nickStatus}}" helper-text="{{nickHelp}}" maxlength="12"></x-import>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+      <span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">성별</span>
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 var(--space-16); border-radius: var(--radius-12); background: var(--surface-neutral-secondary)">
+        <span class="body-2-normal" style="font-weight: 600">남성</span>
+        <span class="caption-1" style="display: inline-flex; align-items: center; gap: var(--space-4); color: var(--foreground-accent-green); font-weight: 600"><x-import component-from-global-scope="LoComm.Icon" name="circleCheckFill" size="{{s14}}" color="var(--foreground-positive-primary)"></x-import>본인인증</span>
+      </div>
+      <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">본인인증으로 받은 성별이에요. 다른 사람에게 보여요.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); border-radius: var(--radius-16); background: var(--background-neutral-secondary)">
+      <div style="display: flex; align-items: center; gap: var(--space-6)">
+        <x-import component-from-global-scope="LoComm.Icon" name="eyeSlash" size="{{s16}}" color="var(--foreground-neutral-tertiary)"></x-import>
+        <span class="label-1-normal">힌트용 정보 (선택)</span>
+      </div>
+      <span class="caption-1" style="color: var(--foreground-neutral-secondary)">다른 사람에게 보이지 않아요. 힌트를 담아 호감을 보낼 때만 써요. 나이대(20대 초반)는 생년월일로 자동으로 정해져요.</span>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6)" role="group" aria-label="MBTI">
+        <sc-for list="{{mbti}}" as="m" hint-placeholder-count="4">
+          <x-import component-from-global-scope="LoComm.SegmentedControl" items="{{m.items}}" value="{{m.value}}" onChange="{{m.pick}}" label="{{m.label}}" size="medium"></x-import>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: var(--space-16) var(--space-20) var(--space-32)">
+    <sc-if value="{{canDone}}" hint-placeholder-val="{{ false }}">
+      <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S05-permission.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">완료</span></span></a>
+    </sc-if>
+    <sc-if value="{{cannotDone}}" hint-placeholder-val="{{ true }}">
+      <x-import component-from-global-scope="LoComm.Button" size="large" full-width="{{ true }}" disabled="{{ true }}">완료</x-import>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { photo: false, nick: '', gender: '', mbti: ['', '', '', ''] }; }
+  renderVals() {
+    const s = this.state;
+    const len = (s.nick || '').trim().length;
+    let nickStatus = 'normal', nickHelp = len + '/10';
+    if (len > 10) { nickStatus = 'negative'; nickHelp = '닉네임은 10자까지 쓸 수 있어요. (' + len + '/10)'; }
+    else if (len === 1) { nickStatus = 'negative'; nickHelp = '닉네임은 2자 이상 써 주세요. (1/10)'; }
+    const ok = s.photo && len >= 2 && len <= 10;
+    const pairs = [['E', 'I'], ['N', 'S'], ['T', 'F'], ['J', 'P']];
+    return {
+      s14: 14, s16: 16, s40: 40,
+      togglePhoto: () => this.setState({ photo: !s.photo }),
+      photoLabel: s.photo ? '사진 바꾸기' : '사진 넣기',
+      photoIcon: s.photo ? 'personFill' : 'plus',
+      photoBg: s.photo ? 'var(--surface-brand-subtle)' : 'var(--background-neutral-secondary)',
+      photoFg: s.photo ? 'var(--foreground-brand-primary)' : 'var(--foreground-neutral-tertiary)',
+      nick: s.nick, nickStatus, nickHelp,
+      onNick: (e) => this.setState({ nick: e.target.value }),
+      genders: [{ value: 'm', label: '남성' }, { value: 'f', label: '여성' }],
+      gender: s.gender,
+      pickGender: (v) => this.setState({ gender: v }),
+      mbti: pairs.map((p, i) => ({
+        items: p, value: s.mbti[i], label: 'MBTI ' + (i + 1) + '번째 글자',
+        pick: (v) => { const next = s.mbti.slice(); next[i] = next[i] === v ? '' : v; this.setState({ mbti: next }); }
+      })),
+      canDone: ok, cannotDone: !ok
+    };
+  }
+}
+</script>
+</body>
+</html>

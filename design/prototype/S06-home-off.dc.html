@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S06 홈: 감지 꺼짐</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn,a.lc-bnav__item{text-decoration:none}
+a.tile,a.scan{text-decoration:none;color:inherit}
+a.scan:focus-visible,a.tile:focus-visible{outline:2px solid var(--foreground-brand-primary);outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-8) 0 var(--space-20)">
+    <h1 class="heading-2" style="margin: 0">주변</h1>
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S17-inbox.dc.html" aria-label="받은 호감함, 새 항목 있음"><x-import component-from-global-scope="LoComm.Icon" name="heart"></x-import><span class="lc-ibtn__badge"><x-import component-from-global-scope="LoComm.PushBadge" variant="dot"></x-import></span></a>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-8) var(--space-20) var(--space-20)">
+    <div style="display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-20); border-radius: var(--radius-16); background: var(--background-neutral-secondary)">
+      <span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">지금 주변에서 받은 호감</span>
+      <span class="title-2" style="color: var(--foreground-neutral-quaternary)">–</span>
+      <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">감지를 켜면 여기에 숫자가 보여요.</span>
+    </div>
+
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-20)">
+      <a class="scan" href="S07-home-on.dc.html" aria-label="감지 켜기" style="position: relative; width: 196px; height: 196px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--surface-brand-subtle)">
+        <span style="position: absolute; inset: 22px; border-radius: 999px; background: var(--surface-brand-subtle)"></span>
+        <span style="position: relative; width: 124px; height: 124px; border-radius: 999px; background: var(--surface-brand-primary); color: var(--static-white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-6); box-shadow: var(--shadow-strong)">
+          <x-import component-from-global-scope="LoComm.Icon" name="compass" size="{{s32}}"></x-import>
+          <span class="headline-2">감지 켜기</span>
+        </span>
+      </a>
+      <p class="body-2-reading" style="margin: 0; text-align: center; color: var(--foreground-neutral-secondary)">켜 둔 동안만 주변 사람이 보이고<br>나도 다른 사람에게 보여요.</p>
+      <x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="small" leading-icon="lock" onClick="{{openCode}}">모임 코드로 켜기 (선택)</x-import>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8)">
+      <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-12); border-radius: var(--radius-12); box-shadow: inset 0 0 0 1px var(--line-neutral-secondary)">
+        <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">오늘 남은 호감</span>
+        <span class="headline-1">3<span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">/3</span></span>
+      </div>
+      <a class="tile" href="S13-sent.dc.html" style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-12); border-radius: var(--radius-12); box-shadow: inset 0 0 0 1px var(--line-neutral-secondary)">
+        <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">보낸 호감</span>
+        <span class="headline-1" style="display: flex; align-items: center; justify-content: space-between">1<x-import component-from-global-scope="LoComm.Icon" name="chevronRight" size="{{s16}}" color="var(--foreground-neutral-quaternary)"></x-import></span>
+      </a>
+      <a class="tile" href="S17-inbox.dc.html" style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-12); border-radius: var(--radius-12); box-shadow: inset 0 0 0 1px var(--line-neutral-secondary)">
+        <span class="caption-1" style="display: flex; align-items: center; gap: var(--space-4); color: var(--foreground-neutral-tertiary)">받은 호감함<x-import component-from-global-scope="LoComm.PushBadge" variant="dot"></x-import></span>
+        <span class="headline-1" style="display: flex; align-items: center; justify-content: space-between">3<x-import component-from-global-scope="LoComm.Icon" name="chevronRight" size="{{s16}}" color="var(--foreground-neutral-quaternary)"></x-import></span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="lc-bnav" aria-label="주요 메뉴" style="flex: none">
+    <div class="lc-bnav__row">
+      <a class="lc-bnav__item is-active" aria-current="page" href="S06-home-off.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="homeFill"></x-import></span><span class="lc-bnav__label">주변</span></a>
+      <a class="lc-bnav__item" href="S11-chats.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="bubble"></x-import></span><span class="lc-bnav__label">대화</span></a>
+      <a class="lc-bnav__item" href="S16-me.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="person"></x-import></span><span class="lc-bnav__label">내 정보</span></a>
+    </div>
+    <div class="lc-bnav__safe"></div>
+  </nav>
+  <sc-if value="{{codeOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 10">
+      <button type="button" aria-label="닫기" onClick="{{closeCode}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: var(--effect-dimmer-primary); cursor: pointer"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="code-title" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-12) var(--space-20) var(--space-32); border-radius: var(--radius-20) var(--radius-20) 0 0; background: var(--surface-elevated-primary); box-shadow: var(--shadow-heavy)">
+        <div style="align-self: center; width: 36px; height: 4px; border-radius: 999px; background: var(--line-neutral-primary)"></div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-6)">
+          <h2 id="code-title" class="heading-2" style="margin: 0">모임 코드로 켜기</h2>
+          <span class="body-2-reading" style="color: var(--foreground-neutral-secondary)">같은 코드를 넣은 사람끼리만 서로 보여요. 회식, 동아리, 파티 어디서나 쓸 수 있어요.</span>
+        </div>
+        <x-import component-from-global-scope="LoComm.SegmentedControl" items="{{codeTabs}}" value="{{codeTab}}" onChange="{{setCodeTab}}" label="모임 코드" size="medium"></x-import>
+        <sc-if value="{{isJoin}}" hint-placeholder-val="{{ true }}">
+          <x-import component-from-global-scope="LoComm.TextField" label="모임 코드" placeholder="받은 코드 6자리를 입력해 주세요." value="{{code}}" onChange="{{onCode}}" maxlength="6" helper-text="코드는 오늘 자정까지 쓸 수 있어요."></x-import>
+        </sc-if>
+        <sc-if value="{{isMake}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-16) var(--space-20); border-radius: var(--radius-14); background: var(--surface-brand-subtle)">
+            <span class="title-2" style="letter-spacing: 0.2em; color: var(--foreground-brand-primary)">K7Q2P9</span>
+            <x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="small" leading-icon="share">공유</x-import>
+          </div>
+          <span class="caption-1" style="margin-top: calc(var(--space-12) * -1); color: var(--foreground-neutral-tertiary)">같이 있는 사람들에게 이 코드를 알려 주세요. 오늘 자정까지 쓸 수 있어요.</span>
+        </sc-if>
+        <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S07-home-on.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">이 코드로 감지 켜기</span></span></a>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["closed","code"],"default":"closed"},"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: (props.start ?? 'closed') === 'code', tab: 'make', code: '' }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      s16: 16, s32: 32,
+      codeOpen: s.open, openCode: () => this.setState({ open: true }), closeCode: () => this.setState({ open: false }),
+      codeTabs: [{ value: 'join', label: '코드 입력' }, { value: 'make', label: '새 코드 만들기' }],
+      codeTab: s.tab, setCodeTab: (v) => this.setState({ tab: v }),
+      isJoin: s.tab === 'join', isMake: s.tab === 'make',
+      code: s.code, onCode: (e) => this.setState({ code: e.target.value.toUpperCase() })
+    };
+  }
+}
+</script>
+</body>
+</html>

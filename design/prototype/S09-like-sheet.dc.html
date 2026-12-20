@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S09 호감 보내기 시트</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+a.dim{text-decoration:none;color:inherit}
+.opt{display:flex;gap:12px;width:100%;box-sizing:border-box;padding:16px;border:0;border-radius:var(--radius-14);background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line-neutral-secondary)}
+.opt[aria-checked="true"]{background:var(--surface-brand-subtle);box-shadow:inset 0 0 0 1.5px var(--line-brand-strong)}
+.opt:focus-visible{outline:2px solid var(--foreground-brand-primary);outline-offset:2px}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; background: var(--background-neutral-secondary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <a class="dim" href="S08-profile-sheet.dc.html" aria-label="닫기" style="position: absolute; inset: 0; background: var(--effect-dimmer-primary)"></a>
+
+  <div role="dialog" aria-modal="true" aria-labelledby="like-title" style="position: absolute; left: 0; right: 0; bottom: 0; top: 40px; display: flex; flex-direction: column; border-radius: var(--radius-20) var(--radius-20) 0 0; background: var(--surface-elevated-primary); box-shadow: var(--shadow-heavy)">
+    <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: var(--space-16) var(--space-8) var(--space-4) var(--space-20)">
+      <h2 id="like-title" class="heading-2" style="margin: 0">하늘님에게 호감 보내기</h2>
+      <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S08-profile-sheet.dc.html" aria-label="닫기"><x-import component-from-global-scope="LoComm.Icon" name="close"></x-import></a>
+    </div>
+
+    <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+      <div class="scroll" style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-8) var(--space-20) var(--space-20)">
+        <div role="radiogroup" aria-label="보내는 방식" style="display: flex; flex-direction: column; gap: var(--space-8)">
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+            <button type="button" class="opt" role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}">
+              <span style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: {{m.iconBg}}; color: {{m.iconFg}}; display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="{{m.icon}}" size="{{s20}}"></x-import></span>
+              <span style="display: flex; flex-direction: column; gap: var(--space-2)">
+                <span class="headline-2">{{m.title}}</span>
+                <span class="label-1-reading" style="font-weight: 400; color: var(--foreground-neutral-secondary)">{{m.desc}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{isNamed}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+            <span style="flex: none; display: inline-flex; padding-top: 1px; color: var(--foreground-neutral-tertiary)"><x-import component-from-global-scope="LoComm.Icon" name="circleInfoFill" size="{{s18}}"></x-import></span>
+            <span class="label-1-reading" style="color: var(--foreground-neutral-secondary)">상대가 답하지 않을 수도 있어요. 상대가 봤는지, 넘겼는지는 알 수 없어요.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isHint}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: var(--space-16)">
+            <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+              <span class="label-1-normal">힌트 1개 고르기</span>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-8)">
+                <sc-for list="{{hints}}" as="h" hint-placeholder-count="4">
+                  <x-import component-from-global-scope="LoComm.Chip" size="medium" active="{{h.active}}" onClick="{{h.pick}}">{{h.label}}</x-import>
+                </sc-for>
+              </div>
+            </div>
+            <sc-if value="{{pickTop}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+                <span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">오늘 입은 상의 색</span>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-6)">
+                  <sc-for list="{{colors}}" as="c" hint-placeholder-count="10">
+                    <x-import component-from-global-scope="LoComm.Chip" size="small" active="{{c.active}}" onClick="{{c.pick}}">{{c.label}}</x-import>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{pickGlasses}}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="LoComm.SegmentedControl" items="{{glassItems}}" value="{{glasses}}" onChange="{{setGlasses}}" label="안경" size="medium"></x-import>
+            </sc-if>
+            <div style="display: flex; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+              <span style="flex: none; display: inline-flex; padding-top: 1px; color: var(--foreground-cautionary-primary)"><x-import component-from-global-scope="LoComm.Icon" name="circleExclamationFill" size="{{s18}}"></x-import></span>
+              <span class="label-1-reading" style="color: var(--foreground-neutral-secondary)">이 힌트로 상대가 나를 알아볼 수도 있어요. 얼마나 드러낼지는 내가 정해요.</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: var(--space-12)">
+              <x-import component-from-global-scope="LoComm.Checkbox" checked="{{withPlace}}" onChange="{{togglePlace}}" label="보낸 시각과 장소도 함께 보내기"></x-import>
+              <sc-if value="{{withPlace}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: var(--space-8); padding-left: var(--space-32)">
+                  <x-import component-from-global-scope="LoComm.TextField" size="medium" placeholder="예: 창가 쪽 테이블" value="{{place}}" onChange="{{onPlace}}" helper-text="{{placeHelp}}" clearable="{{ true }}" onClear="{{clearPlace}}" aria-label="장소"></x-import>
+                  <div><x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="small" leading-icon="location" onClick="{{attachHere}}">현재 위치 붙이기</x-import></div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-16); border-radius: var(--radius-14); box-shadow: inset 0 0 0 1px var(--line-neutral-tertiary)">
+          <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">하늘님 화면에는 이렇게 보여요</span>
+          <span class="body-2-normal" style="font-weight: 600">{{preview}}</span>
+          <sc-if value="{{previewSub}}" hint-placeholder-val="{{ false }}">
+            <span class="label-2" style="color: var(--foreground-neutral-secondary)">{{previewSub}}</span>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="flex: none; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-20) var(--space-24); box-shadow: inset 0 1px 0 var(--line-neutral-tertiary)">
+        <span class="caption-1" style="text-align: center; color: var(--foreground-neutral-tertiary)">하늘님도 나에게 보내면 대화가 열려요. 7일 뒤 사라지고, 언제든 취소할 수 있어요.</span>
+        <x-import component-from-global-scope="LoComm.Button" size="large" full-width="{{ true }}" disabled="{{cannotSend}}" onClick="{{send}}">보내기</x-import>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-16); padding: 0 var(--space-24); text-align: center">
+        <span style="width: 80px; height: 80px; border-radius: 999px; background: var(--surface-brand-subtle); color: var(--foreground-brand-primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s40}}"></x-import></span>
+        <span class="title-3">호감을 보냈어요</span>
+        <span class="body-2-reading" style="color: var(--foreground-neutral-secondary)">{{sentDesc}}</span>
+        <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">오늘 2명 더 보낼 수 있어요.</span>
+      </div>
+      <div style="flex: none; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-20) var(--space-24)">
+        <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S07-home-on.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">주변으로 돌아가기</span></span></a>
+        <a class="lc-btn lc-btn--outlined lc-btn--assistive lc-btn--large lc-btn--full" href="S13-sent.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">보낸 호감 보기</span></span></a>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'anon', hint: 'age', top: '검정', glasses: 'yes', withPlace: false, place: '', auto: false, sent: false }; }
+  renderVals() {
+    const s = this.state;
+    const defs = [
+      { id: 'anon', title: '완전 익명', icon: 'eyeSlash', desc: '하늘님의 받은 호감 숫자만 1 올라가요. 알림은 가지 않아요.' },
+      { id: 'named', title: '이름 공개', icon: 'person', desc: '내 사진과 닉네임이 바로 알림으로 가요. 하늘님이 호감을 돌려주면 바로 이어져요.' },
+      { id: 'hint', title: '익명 + 힌트', icon: 'bulb', desc: '힌트 1개만 알림으로 가요. 하늘님이 짐작해서 나에게 보내면 이어져요.' }
+    ];
+    const hintDefs = [
+      { id: 'age', label: '나이대: 20대 초반' }, { id: 'mbti', label: 'MBTI: ENFP' },
+      { id: 'top', label: '오늘 상의 색' }, { id: 'glasses', label: '안경' }
+    ];
+    const colors = ['검정', '흰색', '회색', '남색', '파랑', '초록', '빨강', '노랑', '베이지', '갈색'];
+    const hintText = { age: '20대 초반', mbti: 'ENFP', top: '오늘 ' + s.top + ' 상의', glasses: s.glasses === 'yes' ? '오늘 안경 씀' : '오늘 안경 안 씀' }[s.hint];
+    let preview = '받은 호감 숫자 +1', previewSub = '누가 보냈는지는 나오지 않아요.';
+    if (s.mode === 'named') { preview = '나(닉네임·사진)님이 호감을 보냈어요'; previewSub = '받은 호감함에서 바로 호감을 돌려줄 수 있어요.'; }
+    if (s.mode === 'hint') {
+      preview = hintText + ' · 익명';
+      previewSub = s.withPlace ? ('12월 19일 오후 11:20' + (s.place ? ' · ' + s.place : '')) : '';
+    }
+    return {
+      s18: 18, s20: 20, s40: 40,
+      notSent: !s.sent, sent: s.sent,
+      modes: defs.map((d) => ({
+        ...d, checked: s.mode === d.id ? 'true' : 'false',
+        iconBg: s.mode === d.id ? 'var(--surface-brand-primary)' : 'var(--background-neutral-secondary)',
+        iconFg: s.mode === d.id ? 'var(--static-white)' : 'var(--foreground-neutral-secondary)',
+        icon: d.icon === 'bulb' ? 'star' : d.icon,
+        pick: () => this.setState({ mode: d.id })
+      })),
+      isNamed: s.mode === 'named', isHint: s.mode === 'hint',
+      hints: hintDefs.map((h) => ({ ...h, active: s.hint === h.id, pick: () => this.setState({ hint: h.id }) })),
+      pickTop: s.hint === 'top', pickGlasses: s.hint === 'glasses',
+      colors: colors.map((c) => ({ label: c, active: s.top === c, pick: () => this.setState({ top: c }) })),
+      glassItems: [{ value: 'yes', label: '안경 씀' }, { value: 'no', label: '안경 안 씀' }],
+      glasses: s.glasses, setGlasses: (v) => this.setState({ glasses: v }),
+      withPlace: s.withPlace, togglePlace: () => this.setState({ withPlace: !s.withPlace }),
+      place: s.place, onPlace: (e) => this.setState({ place: e.target.value, auto: false }),
+      clearPlace: () => this.setState({ place: '', auto: false }),
+      placeHelp: s.auto ? '현재 위치로 찾은 장소 이름이에요. 맞지 않으면 고쳐 주세요.' : '직접 적거나 현재 위치를 붙일 수 있어요. 좌표는 보내지 않아요.',
+      attachHere: () => this.setState({ place: '연남동 OO호프', auto: true }),
+      preview, previewSub,
+      cannotSend: false,
+      send: () => this.setState({ sent: true }),
+      sentDesc: s.mode === 'anon' ? '하늘님은 누가 보냈는지 몰라요. 하늘님도 나에게 보내면 서로 알림이 가요.'
+        : s.mode === 'named' ? '하늘님에게 내 닉네임과 사진이 담긴 알림이 갔어요.'
+        : '하늘님에게 "' + preview + '" 알림이 갔어요.'
+    };
+  }
+}
+</script>
+</body>
+</html>

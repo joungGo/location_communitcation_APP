@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>관리자 웹 A01~A05</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.nav{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-10,10px);padding:var(--space-10,10px) var(--space-12);border-radius:var(--radius-10);cursor:pointer;color:var(--foreground-neutral-secondary)}
+.nav[aria-current="page"]{background:var(--background-neutral-secondary);color:var(--foreground-neutral-primary);font-weight:600}
+.nav:focus-visible,.row:focus-visible{outline:2px solid var(--surface-brand-primary);outline-offset:1px}
+.card{border-radius:var(--radius-16);background:var(--background-neutral-primary);box-shadow:inset 0 0 0 1px var(--line-neutral-tertiary);padding:var(--space-20)}
+.row{all:unset;box-sizing:border-box;display:grid;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);width:100%;cursor:pointer;box-shadow:inset 0 -1px 0 var(--line-neutral-tertiary)}
+.row[aria-selected="true"]{background:var(--background-neutral-secondary)}
+.th{display:grid;gap:var(--space-12);padding:var(--space-8) var(--space-16);color:var(--foreground-neutral-tertiary)}
+.rep{grid-template-columns:72px 1fr 1fr 96px 72px}
+.fb{grid-template-columns:72px 1fr 88px 96px}
+textarea.note{box-sizing:border-box;width:100%;min-height:64px;resize:none;padding:var(--space-10,10px) var(--space-12);border:0;border-radius:var(--radius-10);box-shadow:inset 0 0 0 1px var(--line-neutral-secondary);font:inherit;color:inherit;background:transparent}
+.bubble{max-width:75%;padding:var(--space-8) var(--space-12);border-radius:var(--radius-12)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;flex:1}
+</style>
+</helmet>
+<div style="width: 1280px; height: 900px; box-sizing: border-box; display: flex; background: var(--background-neutral-secondary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <aside style="width: 232px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-24) var(--space-16); background: var(--background-neutral-primary); box-shadow: inset -1px 0 0 var(--line-neutral-tertiary)">
+    <div style="display: flex; align-items: center; gap: var(--space-8); padding: 0 var(--space-8) var(--space-20)">
+      <span style="width: 28px; height: 28px; border-radius: var(--radius-8); background: var(--surface-brand-primary); color: var(--static-white); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s16}}"></x-import></span>
+      <span class="headline-1">로콤 관리자</span>
+    </div>
+    <sc-for list="{{menu}}" as="m" hint-placeholder-count="5">
+      <button class="nav label-1-normal" aria-current="{{m.cur}}" onClick="{{m.go}}">
+        <x-import component-from-global-scope="LoComm.Icon" name="{{m.icon}}" size="{{s18}}"></x-import>
+        <span style="flex-grow: 1">{{m.label}}</span>
+        <sc-if value="{{m.badge}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="solid" color="{{m.badgeColor}}">{{m.badge}}</x-import></sc-if>
+      </button>
+    </sc-for>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-12); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+      <span class="caption-1" style="font-weight: 600">익명 원칙</span>
+      <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">관리자도 누가 누구에게 호감을 보냈는지, 대화 내용을 볼 수 없어요. 신고에 첨부된 대화만 볼 수 있어요.</span>
+    </div>
+  </aside>
+
+  <main style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-28, 28px) var(--space-32); overflow: hidden">
+    <div style="display: flex; align-items: baseline; gap: var(--space-12)">
+      <h1 class="title-3" style="margin: 0">{{pageTitle}}</h1>
+      <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">{{pageId}} · 12월 19일 기준</span>
+    </div>
+
+    <!-- A01 홈 -->
+    <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-16)">
+        <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+          <div class="card" style="display: flex; flex-direction: column; gap: var(--space-6)">
+            <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">{{k.label}}</span>
+            <span class="title-2" style="font-weight: 700; color: {{k.color}}">{{k.value}}</span>
+            <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{k.sub}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-16)">
+        <div class="card" style="padding: var(--space-8) 0 0">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-12) var(--space-20)"><span class="headline-2">처리 안 한 신고</span><x-import component-from-global-scope="LoComm.TextButton" color="primary" size="small" onClick="{{goReports}}">전체 보기</x-import></div>
+          <sc-for list="{{openReports}}" as="r" hint-placeholder-count="3">
+            <button class="row rep body-2-normal" onClick="{{r.open}}"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{r.id}}</span><span style="font-weight: 600">{{r.target}}</span><span>{{r.reason}}</span><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{r.at}}</span><span style="display: flex"><x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="outlined" color="{{r.color}}">{{r.status}}</x-import></span></button>
+          </sc-for>
+        </div>
+        <div class="card" style="padding: var(--space-8) 0 0">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-12) var(--space-20)"><span class="headline-2">새 의견</span><x-import component-from-global-scope="LoComm.TextButton" color="primary" size="small" onClick="{{goFeedback}}">전체 보기</x-import></div>
+          <sc-for list="{{newFeedback}}" as="f" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding: var(--space-12) var(--space-20); box-shadow: inset 0 -1px 0 var(--line-neutral-tertiary)"><span class="caption-1" style="color: var(--foreground-brand-primary); font-weight: 600">{{f.type}}</span><span class="body-2-normal" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.text}}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- A02 신고 -->
+    <sc-if value="{{isReports}}" hint-placeholder-val="{{ false }}">
+      <div style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: 1fr 440px; gap: var(--space-16)">
+        <div class="card" style="padding: var(--space-8) 0 0; overflow: auto">
+          <div class="th rep caption-1"><span>번호</span><span>신고 대상</span><span>사유</span><span>접수</span><span>상태</span></div>
+          <sc-for list="{{reports}}" as="r" hint-placeholder-count="5">
+            <button class="row rep body-2-normal" aria-selected="{{r.sel}}" onClick="{{r.open}}"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{r.id}}</span><span style="font-weight: 600">{{r.target}}</span><span>{{r.reason}}</span><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{r.at}}</span><span style="display: flex"><x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="outlined" color="{{r.color}}">{{r.status}}</x-import></span></button>
+          </sc-for>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; gap: var(--space-16); overflow: auto">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span class="headline-1">{{cur.id}} · {{cur.target}}</span><x-import component-from-global-scope="LoComm.ContentBadge" size="small" variant="outlined" color="{{cur.color}}">{{cur.status}}</x-import></div>
+          <div style="display: grid; grid-template-columns: 96px 1fr; row-gap: var(--space-8)" class="body-2-normal">
+            <span style="color: var(--foreground-neutral-tertiary)">사유</span><span style="font-weight: 600">{{cur.reason}}</span>
+            <span style="color: var(--foreground-neutral-tertiary)">신고한 사람</span><span>{{cur.by}}</span>
+            <span style="color: var(--foreground-neutral-tertiary)">이 사람 신고</span><span>지금까지 {{cur.count}}건</span>
+            <span style="color: var(--foreground-neutral-tertiary)">내용</span><span>{{cur.memo}}</span>
+          </div>
+          <sc-if value="{{cur.hasChat}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-12); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+              <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">신고자가 첨부한 대화 (최근 메시지)</span>
+              <sc-for list="{{cur.chat}}" as="c" hint-placeholder-count="3">
+                <div style="display: flex; justify-content: {{c.align}}"><span class="bubble body-2-normal" style="background: {{c.bg}}"><b class="caption-1" style="display: block; color: var(--foreground-neutral-tertiary)">{{c.who}}</b>{{c.text}}</span></div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{cur.noChat}}" hint-placeholder-val="{{ false }}"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">첨부된 대화가 없어요. 대화 내용은 열람할 수 없어요.</span></sc-if>
+          <label style="display: flex; flex-direction: column; gap: var(--space-6)"><span class="label-1-normal" style="font-weight: 600">처리 메모 (관리자만 봐요)</span><textarea class="note body-2-normal" placeholder="판단 근거를 남겨 주세요." value="{{note}}" onInput="{{onNote}}"></textarea></label>
+          <div style="display: flex; gap: var(--space-8); margin-top: auto">
+            <x-import component-from-global-scope="LoComm.Button" variant="solid" color="primary" size="medium" onClick="{{ban7}}">7일 정지</x-import>
+            <x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="medium" onClick="{{banForever}}">영구 정지</x-import>
+            <x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="medium" onClick="{{dismiss}}">문제 없음</x-import>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- A03 사용자 -->
+    <sc-if value="{{isUsers}}" hint-placeholder-val="{{ false }}">
+      <div style="width: 420px"><x-import component-from-global-scope="LoComm.TextField" size="medium" placeholder="닉네임이나 회원 번호로 찾기" value="{{query}}" onChange="{{onQuery}}" aria-label="사용자 찾기"></x-import></div>
+      <div style="display: grid; grid-template-columns: 1fr 440px; gap: var(--space-16); flex-grow: 1; min-height: 0">
+        <div class="card" style="padding: var(--space-8) 0 0; overflow: auto">
+          <div class="th fb caption-1"><span>번호</span><span>닉네임</span><span>상태</span><span>가입일</span></div>
+          <sc-for list="{{users}}" as="u" hint-placeholder-count="4">
+            <button class="row fb body-2-normal" aria-selected="{{u.sel}}" onClick="{{u.open}}"><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{u.id}}</span><span style="font-weight: 600">{{u.nick}}</span><span style="display: flex"><x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="outlined" color="{{u.color}}">{{u.status}}</x-import></span><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{u.joined}}</span></button>
+          </sc-for>
+          <sc-if value="{{noUsers}}" hint-placeholder-val="{{ false }}"><p class="body-2-normal" style="margin: 0; padding: var(--space-20); color: var(--foreground-neutral-tertiary)">찾는 사용자가 없어요.</p></sc-if>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; gap: var(--space-16)">
+          <span class="headline-1">{{who.nick}} <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">{{who.id}}</span></span>
+          <div style="display: grid; grid-template-columns: 112px 1fr; row-gap: var(--space-8)" class="body-2-normal">
+            <span style="color: var(--foreground-neutral-tertiary)">본인인증</span><span>완료 ({{who.gender}}, {{who.age}})</span>
+            <span style="color: var(--foreground-neutral-tertiary)">가입 방법</span><span>카카오</span>
+            <span style="color: var(--foreground-neutral-tertiary)">상태</span><span>{{who.status}}</span>
+            <span style="color: var(--foreground-neutral-tertiary)">받은 신고</span><span>{{who.reports}}건</span>
+            <span style="color: var(--foreground-neutral-tertiary)">마지막 접속</span><span>{{who.last}}</span>
+          </div>
+          <div style="display: flex; gap: var(--space-8); align-items: flex-start; padding: var(--space-12); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+            <x-import component-from-global-scope="LoComm.Icon" name="lock" size="{{s16}}"></x-import>
+            <span class="caption-1" style="color: var(--foreground-neutral-secondary)">호감 내역, 받은 호감 수, 대화 내용, 실명은 이 화면에 나오지 않아요.</span>
+          </div>
+          <div style="display: flex; gap: var(--space-8); margin-top: auto">
+            <x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="medium" onClick="{{toggleBan}}">{{banLabel}}</x-import>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- A04 의견함 -->
+    <sc-if value="{{isFeedback}}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="LoComm.SegmentedControl" items="{{fbTabs}}" value="{{fbTab}}" onChange="{{setFbTab}}" label="상태" size="small"></x-import>
+      <div class="card" style="padding: 0; overflow: auto">
+        <sc-for list="{{feedback}}" as="f" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 88px 1fr 140px 200px; gap: var(--space-16); align-items: center; padding: var(--space-16) var(--space-20); box-shadow: inset 0 -1px 0 var(--line-neutral-tertiary)">
+            <span class="label-1-normal" style="color: var(--foreground-brand-primary); font-weight: 600">{{f.type}}</span>
+            <span class="body-2-normal">{{f.text}}</span>
+            <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{f.meta}}</span>
+            <x-import component-from-global-scope="LoComm.SegmentedControl" items="{{fbStates}}" value="{{f.state}}" onChange="{{f.set}}" label="처리 상태" size="small"></x-import>
+          </div>
+        </sc-for>
+        <sc-if value="{{noFeedback}}" hint-placeholder-val="{{ false }}"><p class="body-2-normal" style="margin: 0; padding: var(--space-20); color: var(--foreground-neutral-tertiary)">이 상태의 의견이 없어요.</p></sc-if>
+      </div>
+    </sc-if>
+
+    <!-- A05 지표 -->
+    <sc-if value="{{isMetrics}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16)">
+        <div class="card" style="display: flex; flex-direction: column; gap: var(--space-8)">
+          <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">성공 지표 · 서로 호감 후 양쪽이 메시지를 1번 이상 보낸 쌍</span>
+          <span style="display: flex; align-items: baseline; gap: var(--space-8)"><span class="title-1" style="font-weight: 700; color: var(--foreground-brand-primary)">2쌍</span><span class="body-2-normal" style="color: var(--foreground-neutral-tertiary)">목표 3쌍 · 실험 9일째 / 14일</span></span>
+          <div style="height: 8px; border-radius: 999px; background: var(--background-neutral-secondary); overflow: hidden"><div style="width: 67%; height: 100%; background: var(--surface-brand-primary)"></div></div>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; gap: var(--space-12)">
+          <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">호감 보내는 방식 비율 (누적 41건)</span>
+          <div style="display: flex; height: 16px; border-radius: 999px; overflow: hidden; gap: 2px">
+            <div style="width: 61%; background: var(--surface-brand-primary)"></div><div style="width: 15%; background: var(--foreground-accent-violet, #9b5cff)"></div><div style="width: 24%; background: var(--foreground-accent-cyan, #00b8d9)"></div>
+          </div>
+          <div style="display: flex; gap: var(--space-16)" class="caption-1">
+            <span style="display: flex; align-items: center; gap: 6px"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--surface-brand-primary)"></i>완전 익명 61%</span>
+            <span style="display: flex; align-items: center; gap: 6px"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--foreground-accent-violet, #9b5cff)"></i>이름 공개 15%</span>
+            <span style="display: flex; align-items: center; gap: 6px"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--foreground-accent-cyan, #00b8d9)"></i>익명 + 힌트 24%</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-16)">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span class="headline-2">날짜별 추이</span>
+          <x-import component-from-global-scope="LoComm.SegmentedControl" items="{{seriesTabs}}" value="{{series}}" onChange="{{setSeries}}" label="지표" size="small"></x-import>
+        </div>
+        <div style="height: 240px; display: flex; align-items: stretch; gap: var(--space-8); padding-top: var(--space-8); box-shadow: inset 0 -1px 0 var(--line-neutral-secondary)">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="9">
+            <div class="bar"><span class="caption-1" style="color: var(--foreground-neutral-secondary)">{{b.v}}</span><div style="width: 28px; height: {{b.h}}; border-radius: 6px 6px 0 0; background: var(--surface-brand-primary)"></div></div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: var(--space-8)">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="9"><span class="caption-1" style="flex: 1; text-align: center; color: var(--foreground-neutral-tertiary)">{{b.d}}</span></sc-for>
+        </div>
+        <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">전체 합계만 보여요. 사람별 숫자는 모으지 않아요.</span>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900},"page":{"editor":"enum","options":["home","reports","users","feedback","metrics"],"default":"home"}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      page: props.page || 'home', sel: 'R-0012', userSel: 'U-1042', query: '', note: '', fbTab: 'new', series: 'likes',
+      rstat: { 'R-0012': 'open', 'R-0011': 'open', 'R-0010': 'open', 'R-0009': 'ban7', 'R-0008': 'ok' },
+      banned: { 'U-1077': true },
+      fb: { f1: 'new', f2: 'new', f3: 'new', f4: 'read', f5: 'plan' }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const go = (p) => () => this.setState({ page: p });
+    const stat = { open: ['접수', 'negative'], ban7: ['7일 정지', 'neutral'], banx: ['영구 정지', 'neutral'], ok: ['문제 없음', 'neutral'] };
+    const rawReports = [
+      { id: 'R-0012', target: '바람', reason: '불쾌한 메시지', at: '오늘 23:10', by: '달무리', count: 2, memo: '처음 인사하고 바로 사진을 계속 보내 달라고 했어요.', chat: [['바람', '사진 더 보내 줘요'], ['달무리', '그런 건 좀 불편해요'], ['바람', '왜요 한 장만']] },
+      { id: 'R-0011', target: '구름빵', reason: '따라다님', at: '오늘 21:42', by: '새벽', count: 1, memo: '대화를 안 했는데 자리를 옮겨도 계속 근처에 와요.', chat: null },
+      { id: 'R-0010', target: '파도', reason: '사칭·다른 사람 사진', at: '어제 22:05', by: '노을', count: 1, memo: '연예인 사진을 프로필로 써요.', chat: null },
+      { id: 'R-0009', target: '바람', reason: '불쾌한 메시지', at: '12월 15일', by: '라떼', count: 2, memo: '욕설', chat: [['바람', '(욕설)']] },
+      { id: 'R-0008', target: '산책러', reason: '기타', at: '12월 14일', by: '하늘', count: 1, memo: '잘못 누른 것 같아요.', chat: null }
+    ];
+    const reports = rawReports.map((r) => {
+      const st = stat[s.rstat[r.id]];
+      return { ...r, status: st[0], color: st[1], sel: s.sel === r.id ? 'true' : 'false', open: () => this.setState({ page: 'reports', sel: r.id, note: '' }) };
+    });
+    const c = reports.find((r) => r.id === s.sel) || reports[0];
+    const cur = { ...c, hasChat: !!c.chat, noChat: !c.chat, chat: (c.chat || []).map(([who, text]) => ({ who, text, align: who === c.by ? 'flex-end' : 'flex-start', bg: who === c.by ? 'var(--surface-brand-subtle, var(--background-neutral-primary))' : 'var(--background-neutral-primary)' })) };
+    const setR = (v) => () => this.setState({ rstat: { ...s.rstat, [c.id]: v } });
+    const openCount = Object.values(s.rstat).filter((v) => v === 'open').length;
+
+    const rawUsers = [
+      { id: 'U-1042', nick: '바람', joined: '12월 10일', gender: '남성', age: '20대 중반', reports: 2, last: '오늘 23:15' },
+      { id: 'U-1077', nick: '구름빵', joined: '12월 11일', gender: '남성', age: '20대 초반', reports: 1, last: '어제 22:40' },
+      { id: 'U-1003', nick: '하늘', joined: '12월 10일', gender: '여성', age: '20대 초반', reports: 0, last: '오늘 23:40' },
+      { id: 'U-1015', nick: '달무리', joined: '12월 10일', gender: '남성', age: '20대 중반', reports: 0, last: '오늘 23:42' }
+    ];
+    const q = s.query.trim();
+    const users = rawUsers.filter((u) => !q || u.nick.indexOf(q) >= 0 || u.id.indexOf(q.toUpperCase()) >= 0).map((u) => ({ ...u, status: s.banned[u.id] ? '정지' : '정상', color: s.banned[u.id] ? 'negative' : 'neutral', sel: s.userSel === u.id ? 'true' : 'false', open: () => this.setState({ userSel: u.id }) }));
+    const w = rawUsers.find((u) => u.id === s.userSel);
+    const who = { ...w, status: s.banned[w.id] ? '정지 중 (12월 26일까지)' : '정상' };
+
+    const fbTypes = { bug: '불편한 점', idea: '건의', etc: '기타' };
+    const rawFb = [
+      { id: 'f1', type: 'bug', text: '감지를 켜 두면 배터리가 빨리 닳아요.', meta: '1.0.0 · Android 14 · 오늘' },
+      { id: 'f2', type: 'idea', text: '힌트에 좋아하는 음악 장르도 넣고 싶어요.', meta: '1.0.0 · Android 13 · 오늘' },
+      { id: 'f3', type: 'bug', text: '대화방에서 사진을 보내고 싶어요.', meta: '1.0.0 · Android 14 · 어제' },
+      { id: 'f4', type: 'etc', text: '처음엔 어색했는데 재밌어요.', meta: '1.0.0 · Android 12 · 12월 16일' },
+      { id: 'f5', type: 'idea', text: '모임 코드를 미리 만들어 두고 싶어요.', meta: '1.0.0 · Android 14 · 12월 15일' }
+    ];
+    const feedback = rawFb.filter((f) => s.fb[f.id] === s.fbTab).map((f) => ({ ...f, type: fbTypes[f.type], state: s.fb[f.id], set: (v) => this.setState({ fb: { ...s.fb, [f.id]: v } }) }));
+    const newCount = Object.values(s.fb).filter((v) => v === 'new').length;
+
+    const days = ['11', '12', '13', '14', '15', '16', '17', '18', '19'];
+    const data = { likes: [2, 5, 3, 6, 4, 9, 5, 3, 4], matches: [0, 1, 0, 1, 0, 2, 1, 0, 1], active: [9, 14, 11, 16, 12, 21, 15, 10, 18] }[s.series];
+    const max = Math.max.apply(null, data) || 1;
+
+    const titles = { home: ['홈', 'A01'], reports: ['신고', 'A02'], users: ['사용자', 'A03'], feedback: ['의견함', 'A04'], metrics: ['지표', 'A05'] };
+    const menuDef = [['home', '홈', 'home', '', ''], ['reports', '신고', 'flag', openCount ? String(openCount) : '', 'negative'], ['users', '사용자', 'persons', '', ''], ['feedback', '의견함', 'message', newCount ? String(newCount) : '', 'neutral'], ['metrics', '지표', 'star', '', '']];
+    return {
+      s16: 16, s18: 18,
+      menu: menuDef.map(([id, label, icon, badge, badgeColor]) => ({ label, icon, badge, badgeColor, cur: s.page === id ? 'page' : 'false', go: go(id) })),
+      pageTitle: titles[s.page][0], pageId: titles[s.page][1],
+      isHome: s.page === 'home', isReports: s.page === 'reports', isUsers: s.page === 'users', isFeedback: s.page === 'feedback', isMetrics: s.page === 'metrics',
+      kpis: [
+        { label: '처리 안 한 신고', value: openCount + '건', sub: '24시간 안에 확인해요', color: openCount ? 'var(--foreground-negative-strong, var(--foreground-neutral-primary))' : 'var(--foreground-neutral-primary)' },
+        { label: '새 의견', value: newCount + '건', sub: '의견함에서 확인', color: 'var(--foreground-neutral-primary)' },
+        { label: '오늘 감지 켠 사람', value: '18명', sub: '어제보다 8명 많아요', color: 'var(--foreground-neutral-primary)' },
+        { label: '오늘 서로 호감', value: '1쌍', sub: '누적 6쌍', color: 'var(--foreground-brand-primary)' }
+      ],
+      openReports: reports.filter((r) => s.rstat[r.id] === 'open'),
+      newFeedback: rawFb.filter((f) => s.fb[f.id] === 'new').map((f) => ({ ...f, type: fbTypes[f.type] })),
+      goReports: go('reports'), goFeedback: go('feedback'),
+      reports, cur, note: s.note, onNote: (e) => this.setState({ note: e.target.value }),
+      ban7: setR('ban7'), banForever: setR('banx'), dismiss: setR('ok'),
+      query: s.query, onQuery: (e) => this.setState({ query: e.target.value }), users, noUsers: users.length === 0, who,
+      banLabel: s.banned[w.id] ? '정지 해제' : '7일 정지', toggleBan: () => this.setState({ banned: { ...s.banned, [w.id]: !s.banned[w.id] } }),
+      fbTabs: [{ value: 'new', label: '새 의견' }, { value: 'read', label: '읽음' }, { value: 'plan', label: '반영 예정' }],
+      fbStates: [{ value: 'new', label: '새 의견' }, { value: 'read', label: '읽음' }, { value: 'plan', label: '반영 예정' }],
+      fbTab: s.fbTab, setFbTab: (v) => this.setState({ fbTab: v }), feedback, noFeedback: feedback.length === 0,
+      seriesTabs: [{ value: 'likes', label: '보낸 호감' }, { value: 'matches', label: '서로 호감' }, { value: 'active', label: '감지 켠 사람' }],
+      series: s.series, setSeries: (v) => this.setState({ series: v }),
+      bars: data.map((v, i) => ({ v, d: '12/' + days[i], h: Math.max(4, Math.round((v / max) * 190)) + 'px' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
