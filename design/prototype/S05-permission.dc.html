@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S05 권한 안내</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px"></div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-32); padding: var(--space-8) var(--space-20) 0">
+    <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+      <h1 class="title-3" style="margin: 0">감지하려면 두 가지<br>허락이 필요해요</h1>
+      <p class="body-2-reading" style="margin: 0; color: var(--foreground-neutral-secondary)">허용한 뒤에도 감지는 내가 켤 때만 돌아가요.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-12)">
+      <div style="display: flex; gap: var(--space-16); padding: var(--space-20); border-radius: var(--radius-16); box-shadow: inset 0 0 0 1px var(--line-neutral-secondary)">
+        <div style="width: 44px; height: 44px; flex: none; border-radius: var(--radius-12); background: var(--surface-brand-subtle); color: var(--foreground-brand-primary); display: flex; align-items: center; justify-content: center">
+          <x-import component-from-global-scope="LoComm.Icon" name="persons"></x-import>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <span class="headline-2">근처 기기</span>
+          <span class="body-2-reading" style="color: var(--foreground-neutral-secondary)">블루투스로 몇 미터 안에 있는 로콤 사용자를 찾는 데만 써요.</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: var(--space-16); padding: var(--space-20); border-radius: var(--radius-16); box-shadow: inset 0 0 0 1px var(--line-neutral-secondary)">
+        <div style="width: 44px; height: 44px; flex: none; border-radius: var(--radius-12); background: var(--surface-brand-subtle); color: var(--foreground-brand-primary); display: flex; align-items: center; justify-content: center">
+          <x-import component-from-global-scope="LoComm.Icon" name="bell"></x-import>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <span class="headline-2">알림</span>
+          <span class="body-2-reading" style="color: var(--foreground-neutral-secondary)">서로 호감이 되거나 새 메시지가 오면 알려 드려요.</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: flex-start; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+      <span style="flex: none; color: var(--foreground-neutral-tertiary); display: inline-flex; padding-top: 2px"><x-import component-from-global-scope="LoComm.Icon" name="lock" size="{{s18}}"></x-import></span>
+      <span class="label-1-reading" style="color: var(--foreground-neutral-secondary)">위치 좌표는 저장하지 않아요. 위치 권한은 지금 묻지 않고, 힌트에 현재 위치를 붙일 때만 물어요.</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-8); padding: var(--space-24) var(--space-20) var(--space-24)">
+    <sc-if value="{{isDenied}}" hint-placeholder-val="{{ false }}">
+      <div style="width: 100%; box-sizing: border-box; display: flex; gap: var(--space-8); margin-bottom: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--surface-negative-primary)">
+        <span style="flex: none; display: inline-flex; padding-top: 1px; color: var(--foreground-negative-primary)"><x-import component-from-global-scope="LoComm.Icon" name="circleExclamationFill" size="{{s18}}"></x-import></span>
+        <span class="label-1-reading" style="color: var(--foreground-neutral-primary)">근처 기기 권한이 꺼져 있어서 감지를 켤 수 없어요. 휴대폰 설정 › 앱 › 로콤 › 권한에서 켜 주세요.</span>
+      </div>
+      <x-import component-from-global-scope="LoComm.Button" size="large" full-width="{{ true }}">설정으로 가기</x-import>
+      <a class="lc-tbtn lc-tbtn--assistive lc-tbtn--medium" href="S06-home-off.dc.html" style="padding: var(--space-12)"><span>나중에 할게요</span></a>
+    </sc-if>
+    <sc-if value="{{isNormal}}" hint-placeholder-val="{{ true }}">
+      <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S06-home-off.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">허용하기</span></span></a>
+      <a class="lc-tbtn lc-tbtn--assistive lc-tbtn--medium" href="S06-home-off.dc.html" style="padding: var(--space-12)"><span>나중에 할게요</span></a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["normal","denied"],"default":"normal"},"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { const st = this.props.state ?? 'normal'; return { s18: 18, isDenied: st === 'denied', isNormal: st !== 'denied' }; }
+}
+</script>
+</body>
+</html>

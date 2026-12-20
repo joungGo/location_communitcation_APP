@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>F17 2주 뒤 종료 질문</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-ibtn{text-decoration:none}
+.opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-14,14px) var(--space-16);border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--line-neutral-secondary);cursor:pointer}
+.opt[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--surface-brand-primary);background:var(--background-neutral-secondary);font-weight:600}
+.opt:focus-visible{outline:2px solid var(--surface-brand-primary);outline-offset:2px}
+textarea.memo{box-sizing:border-box;width:100%;min-height:160px;resize:none;padding:var(--space-12) var(--space-16);border:0;border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--line-neutral-secondary);font:inherit;color:inherit;background:transparent}
+textarea.memo:focus{outline:none;box-shadow:inset 0 0 0 2px var(--surface-brand-primary)}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-8) 0 var(--space-20)">
+    <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">{{stepLabel}}</span>
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S07-home-on.dc.html" aria-label="닫기"><x-import component-from-global-scope="LoComm.Icon" name="close"></x-import></a>
+  </div>
+  <div style="height: 4px; margin: 0 var(--space-20); border-radius: 999px; background: var(--background-neutral-secondary); overflow: hidden"><div style="height: 100%; width: {{pct}}; background: var(--surface-brand-primary); transition: width .2s"></div></div>
+
+  <sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-32) var(--space-20) var(--space-20)">
+      <sc-if value="{{first}}" hint-placeholder-val="{{ true }}">
+        <span class="caption-1" style="color: var(--foreground-brand-primary); font-weight: 600">로콤을 2주 써 보셨네요. 1분이면 끝나요.</span>
+      </sc-if>
+      <h1 class="title-3" style="margin: 0">{{q.title}}</h1>
+      <sc-if value="{{q.isChoice}}" hint-placeholder-val="{{ true }}">
+        <div role="radiogroup" aria-label="{{q.title}}" style="display: flex; flex-direction: column; gap: var(--space-8)">
+          <sc-for list="{{opts}}" as="o" hint-placeholder-count="5">
+            <button class="opt body-2-normal" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{q.isText}}" hint-placeholder-val="{{ false }}">
+        <textarea class="memo body-2-normal" maxlength="500" placeholder="좋았던 점, 아쉬운 점 무엇이든 괜찮아요. (선택)" value="{{text}}" onInput="{{onText}}"></textarea>
+      </sc-if>
+    </div>
+    <div style="flex: none; display: flex; gap: var(--space-8); padding: var(--space-12) var(--space-20) var(--space-24)">
+      <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="large" onClick="{{back}}">이전</x-import>
+      </sc-if>
+      <div style="flex-grow: 1"><x-import component-from-global-scope="LoComm.Button" variant="solid" color="primary" size="large" full-width="{{ true }}" disabled="{{nextOff}}" onClick="{{next}}">{{nextLabel}}</x-import></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{finished}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-12); padding: 0 var(--space-32); text-align: center">
+      <span style="width: 64px; height: 64px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-brand-primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s32}}"></x-import></span>
+      <span class="heading-2">답해 주셔서 고마워요</span>
+      <span class="body-2-reading" style="color: var(--foreground-neutral-secondary)">이 질문은 다시 나오지 않아요. 다음 버전을 만드는 데 그대로 쓸게요.</span>
+    </div>
+    <div style="flex: none; padding: var(--space-12) var(--space-20) var(--space-24)">
+      <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S07-home-on.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">로콤으로 돌아가기</span></span></a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, ans: {}, text: '', done: false }; }
+  renderVals() {
+    const s = this.state;
+    const agree = ['전혀 아니에요', '아닌 편이에요', '보통이에요', '그런 편이에요', '정말 그래요'];
+    const qs = [
+      { id: 'ease', title: '로콤이 있어서 관심 있는 사람에게 마음을 표현하기가 쉬워졌나요?', opts: agree },
+      { id: 'anon', title: '이름을 숨길 수 있어서 호감 보내기가 덜 부담스러웠나요?', opts: agree },
+      { id: 'safe', title: '로콤을 쓰다가 불편하거나 불안했던 적이 있나요?', opts: ['없었어요', '한두 번 있었어요', '자주 있었어요'] },
+      { id: 'again', title: '앞으로도 로콤을 쓰고 싶나요?', opts: ['쓰지 않을 거예요', '가끔 쓸 것 같아요', '자주 쓸 것 같아요'] },
+      { id: 'free', title: '마지막으로 하고 싶은 말이 있나요?', text: true }
+    ];
+    const q = qs[s.i];
+    const last = s.i === qs.length - 1;
+    const picked = s.ans[q.id];
+    return {
+      s32: 32,
+      stepLabel: s.done ? '완료' : (s.i + 1) + ' / ' + qs.length,
+      pct: s.done ? '100%' : Math.round(((s.i + 1) / qs.length) * 100) + '%',
+      first: s.i === 0,
+      q: { title: q.title, isChoice: !q.text, isText: !!q.text },
+      opts: (q.opts || []).map((label) => ({ label, on: picked === label ? 'true' : 'false', pick: () => this.setState({ ans: { ...s.ans, [q.id]: label } }) })),
+      text: s.text, onText: (e) => this.setState({ text: e.target.value.slice(0, 500) }),
+      canBack: s.i > 0, back: () => this.setState({ i: s.i - 1 }),
+      nextOff: !q.text && !picked,
+      nextLabel: last ? '보내기' : '다음',
+      next: () => (last ? this.setState({ done: true }) : this.setState({ i: s.i + 1 })),
+      asking: !s.done, finished: s.done
+    };
+  }
+}
+</script>
+</body>
+</html>

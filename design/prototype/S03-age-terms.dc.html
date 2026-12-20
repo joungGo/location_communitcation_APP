@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S03 본인인증·약관 동의</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8)">
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S02-login.dc.html" aria-label="뒤로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+    <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">1/2</span>
+  </div>
+
+  <sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-32); padding: var(--space-12) var(--space-20) 0">
+      <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+        <h1 class="title-3" style="margin: 0">본인인증을 해 주세요</h1>
+        <p class="body-2-reading" style="margin: 0; color: var(--foreground-neutral-secondary)">만 19세 이상인지 확인하고, 실명을 공개할 때 진짜 이름만 보이게 하려는 거예요.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-20); border-radius: var(--radius-16); background: var(--background-neutral-secondary)">
+        <span class="label-1-normal">인증으로 받는 정보</span>
+        <div style="display: flex; flex-direction: column; gap: var(--space-10)">
+          <span class="body-2-normal" style="display: flex; align-items: flex-start; gap: var(--space-8)"><x-import component-from-global-scope="LoComm.Icon" name="check" size="{{s18}}" color="var(--foreground-brand-primary)"></x-import><span><b>이름</b> · 내가 실명 공개를 고른 상대에게만 보여요</span></span>
+          <span class="body-2-normal" style="display: flex; align-items: flex-start; gap: var(--space-8)"><x-import component-from-global-scope="LoComm.Icon" name="check" size="{{s18}}" color="var(--foreground-brand-primary)"></x-import><span><b>생년월일</b> · 나이 확인과 나이대 힌트에만 써요</span></span>
+          <span class="body-2-normal" style="display: flex; align-items: flex-start; gap: var(--space-8)"><x-import component-from-global-scope="LoComm.Icon" name="check" size="{{s18}}" color="var(--foreground-brand-primary)"></x-import><span><b>성별</b> · 프로필에 그대로 보여요</span></span>
+        </div>
+      </div>
+      <span class="caption-1" style="display: flex; align-items: flex-start; gap: var(--space-6); color: var(--foreground-neutral-tertiary)"><x-import component-from-global-scope="LoComm.Icon" name="lock" size="{{s14}}"></x-import>주민등록번호와 휴대폰 번호는 로콤에 저장하지 않아요.</span>
+    </div>
+    <div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); padding: var(--space-24) var(--space-20) var(--space-24)">
+      <x-import component-from-global-scope="LoComm.Button" size="large" full-width="{{ true }}" leading-icon="phone" onClick="{{verify}}">PASS로 본인인증</x-import>
+      <x-import component-from-global-scope="LoComm.TextButton" color="assistive" size="medium" onClick="{{verify}}">문자로 인증하기</x-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isMinor}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-12); padding: 0 var(--space-24); text-align: center">
+      <span style="width: 64px; height: 64px; border-radius: 999px; background: var(--surface-negative-primary); color: var(--foreground-negative-strong); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="circleExclamationFill" size="{{s32}}"></x-import></span>
+      <span class="heading-1">만 19세 이상만 쓸 수 있어요</span>
+      <span class="body-2-reading" style="color: var(--foreground-neutral-secondary)">본인인증 결과 만 19세가 되지 않아 가입할 수 없어요. 인증 정보는 저장하지 않고 지웠어요.</span>
+    </div>
+    <div style="flex: none; padding: var(--space-24) var(--space-20) var(--space-32)">
+      <a class="lc-btn lc-btn--solid lc-btn--assistive lc-btn--large lc-btn--full" href="S02-login.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">처음으로</span></span></a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isAdult}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-12) var(--space-20) 0">
+      <h1 class="title-3" style="margin: 0">본인인증을 마쳤어요</h1>
+      <div style="display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-20); border-radius: var(--radius-16); box-shadow: inset 0 0 0 1px var(--line-neutral-secondary)">
+        <span class="caption-1" style="display: inline-flex; align-items: center; gap: var(--space-4); color: var(--foreground-accent-green); font-weight: 600"><x-import component-from-global-scope="LoComm.Icon" name="circleCheckFill" size="{{s14}}" color="var(--foreground-positive-primary)"></x-import>본인인증 완료</span>
+        <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); row-gap: var(--space-8)">
+          <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">이름</span><span class="body-2-normal" style="font-weight: 600">김민준</span>
+          <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">생년월일</span><span class="body-2-normal" style="font-weight: 600">2001.05.14 (만 25세)</span>
+          <span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">성별</span><span class="body-2-normal" style="font-weight: 600">남성</span>
+        </div>
+        <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">인증한 정보는 바꿀 수 없어요. 다른 사람에게는 성별만 보여요.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+        <div style="padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+          <x-import component-from-global-scope="LoComm.Checkbox" checked="{{allOn}}" onChange="{{toggleAll}}" label="전체 동의"></x-import>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-8) var(--space-16)">
+          <x-import component-from-global-scope="LoComm.Checkbox" checked="{{terms}}" onChange="{{toggleTerms}}" label="(필수) 이용약관"></x-import>
+          <x-import component-from-global-scope="LoComm.TextButton" color="assistive" size="small">보기</x-import>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-8) var(--space-16)">
+          <x-import component-from-global-scope="LoComm.Checkbox" checked="{{privacy}}" onChange="{{togglePrivacy}}" label="(필수) 개인정보 처리방침"></x-import>
+          <x-import component-from-global-scope="LoComm.TextButton" color="assistive" size="small">보기</x-import>
+        </div>
+      </div>
+    </div>
+    <div style="flex: none; padding: var(--space-24) var(--space-20) var(--space-32)">
+      <sc-if value="{{canNext}}" hint-placeholder-val="{{ false }}">
+        <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S04-profile.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">다음</span></span></a>
+      </sc-if>
+      <sc-if value="{{cannotNext}}" hint-placeholder-val="{{ true }}">
+        <x-import component-from-global-scope="LoComm.Button" size="large" full-width="{{ true }}" disabled="{{ true }}">다음</x-import>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"result":{"editor":"enum","options":["adult","minor"],"default":"adult"},"start":{"editor":"enum","options":["intro","done"],"default":"intro"},"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: props.start ?? 'intro', terms: false, privacy: false }; }
+  renderVals() {
+    const s = this.state;
+    const result = this.props.result ?? 'adult';
+    const ok = s.terms && s.privacy;
+    return {
+      s14: 14, s18: 18, s32: 32,
+      isIntro: s.step === 'intro',
+      isAdult: s.step === 'done' && result === 'adult',
+      isMinor: s.step === 'done' && result === 'minor',
+      verify: () => this.setState({ step: 'done' }),
+      terms: s.terms, privacy: s.privacy, allOn: ok,
+      toggleAll: () => this.setState({ terms: !ok, privacy: !ok }),
+      toggleTerms: () => this.setState({ terms: !s.terms }),
+      togglePrivacy: () => this.setState({ privacy: !s.privacy }),
+      canNext: ok, cannotNext: !ok
+    };
+  }
+}
+</script>
+</body>
+</html>

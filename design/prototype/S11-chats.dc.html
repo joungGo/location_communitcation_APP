@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S11 대화 목록</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-cell,a.lc-bnav__item,a.lc-btn{text-decoration:none}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; padding: 0 var(--space-20)">
+    <h1 class="heading-2" style="margin: 0">대화</h1>
+  </div>
+
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; padding-top: var(--space-4)">
+    <sc-if value="{{hasRooms}}" hint-placeholder-val="{{ true }}">
+    <sc-for list="{{linked}}" as="r" hint-placeholder-count="1">
+      <a class="lc-cell lc-cell--full lc-cell--pad-medium is-interactive" href="{{r.href}}" style="gap: var(--space-12)">
+        <span class="lc-cell__leading" style="position: relative">
+          <span style="width: 52px; height: 52px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s44}}"></x-import></span>
+        </span>
+        <span class="lc-cell__content" style="gap: var(--space-2)">
+          <span style="display: flex; align-items: center; gap: var(--space-6)">
+            <span class="lc-cell__title" style="font-weight: 600">{{r.nick}}</span>
+            <sc-if value="{{r.isNew}}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="solid" color="light-blue">새 매칭</x-import>
+            </sc-if>
+          </span>
+          <span class="lc-cell__desc" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{r.descColor}}">{{r.last}}</span>
+        </span>
+        <span class="lc-cell__trailing" style="flex-direction: column; align-items: flex-end; gap: var(--space-6)">
+          <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{r.time}}</span>
+          <sc-if value="{{r.unread}}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="LoComm.PushBadge" count="{{r.unread}}" size="xsmall"></x-import>
+          </sc-if>
+        </span>
+      </a>
+    </sc-for>
+    <sc-for list="{{others}}" as="r" hint-placeholder-count="2">
+      <div class="lc-cell lc-cell--full lc-cell--pad-medium" style="gap: var(--space-12)">
+        <span class="lc-cell__leading" style="position: relative">
+          <span style="width: 52px; height: 52px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s44}}"></x-import></span>
+        </span>
+        <span class="lc-cell__content" style="gap: var(--space-2)">
+          <span style="display: flex; align-items: center; gap: var(--space-6)">
+            <span class="lc-cell__title" style="font-weight: 600">{{r.nick}}</span>
+            <sc-if value="{{r.isNew}}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="solid" color="light-blue">새 매칭</x-import>
+            </sc-if>
+          </span>
+          <span class="lc-cell__desc" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{r.descColor}}">{{r.last}}</span>
+        </span>
+        <span class="lc-cell__trailing" style="flex-direction: column; align-items: flex-end; gap: var(--space-6)">
+          <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{r.time}}</span>
+          <sc-if value="{{r.unread}}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="LoComm.PushBadge" count="{{r.unread}}" size="xsmall"></x-import>
+          </sc-if>
+        </span>
+      </div>
+    </sc-for>
+    </sc-if>
+    <sc-if value="{{noRooms}}" hint-placeholder-val="{{ false }}">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-12); padding: 0 var(--space-32); text-align: center">
+        <span style="width: 64px; height: 64px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-tertiary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="bubble" size="{{s32}}"></x-import></span>
+        <span class="headline-2">아직 대화가 없어요</span>
+        <span class="body-2-reading" style="color: var(--foreground-neutral-tertiary)">서로 호감을 보낸 사람과의 대화가 여기에 모여요.</span>
+        <a class="lc-btn lc-btn--outlined lc-btn--primary lc-btn--medium" href="S07-home-on.dc.html" style="margin-top: var(--space-8)"><span class="lc-btn__content"><span class="lc-btn__label">주변 보러 가기</span></span></a>
+      </div>
+    </sc-if>
+  </div>
+
+  <nav class="lc-bnav" aria-label="주요 메뉴" style="flex: none">
+    <div class="lc-bnav__row">
+      <a class="lc-bnav__item" href="S07-home-on.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="home"></x-import></span><span class="lc-bnav__label">주변</span></a>
+      <a class="lc-bnav__item is-active" aria-current="page" href="S11-chats.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="bubbleFill"></x-import><sc-if value="{{badge}}" hint-placeholder-val="{{ true }}"><span class="lc-bnav__badge"><x-import component-from-global-scope="LoComm.PushBadge" count="{{badge}}" size="xsmall"></x-import></span></sc-if></span><span class="lc-bnav__label">대화</span></a>
+      <a class="lc-bnav__item" href="S16-me.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="person"></x-import></span><span class="lc-bnav__label">내 정보</span></a>
+    </div>
+    <div class="lc-bnav__safe"></div>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["normal","empty"],"default":"normal"},"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      s32: 32, s44: 44, badge: (this.props.state ?? 'normal') === 'empty' ? 0 : 3,
+      hasRooms: (this.props.state ?? 'normal') !== 'empty', noRooms: this.props.state === 'empty',
+      rooms: null,
+      linked: [
+        { nick: '하늘', isNew: true, last: '아직 대화가 없어요. 먼저 인사해 보세요.', time: '방금', unread: 0, href: 'S12-chat.dc.html', descColor: 'var(--foreground-brand-primary)' }
+      ],
+      others: [
+        { nick: '산책러', isNew: false, last: '저도요. 다음에 커피 한잔 어때요?', time: '오후 11:48', unread: 2, href: 'S12-chat-active.dc.html', descColor: 'var(--foreground-neutral-secondary)' },
+        { nick: '도토리', isNew: false, last: '오늘 즐거웠어요. 좋은 밤 보내요.', time: '어제', unread: 1, href: 'S12-chat-active.dc.html', descColor: 'var(--foreground-neutral-tertiary)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

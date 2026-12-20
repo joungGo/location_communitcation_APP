@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S13 보낸 호감</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn{text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8)">
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S07-home-on.dc.html" aria-label="뒤로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+    <h1 class="headline-1" style="margin: 0">보낸 호감</h1>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-8) var(--space-20) var(--space-32)">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-16) var(--space-20); border-radius: var(--radius-16); background: var(--background-neutral-secondary)">
+      <span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">오늘 남은 호감</span>
+      <span class="headline-1"><span style="color: var(--foreground-brand-primary)">3</span><span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)"> / 3</span></span>
+    </div>
+
+    <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16) 0; box-shadow: inset 0 -1px 0 var(--line-neutral-tertiary)">
+            <span style="width: 48px; height: 48px; flex: none; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s40}}"></x-import></span>
+            <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4)">
+              <span class="headline-2">{{it.nick}}</span>
+              <span style="display: flex; align-items: center; gap: var(--space-6)">
+                <x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="solid" color="{{it.badgeColor}}">{{it.mode}}</x-import>
+                <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{it.left}}</span>
+              </span>
+              <sc-if value="{{it.detail}}" hint-placeholder-val="{{ false }}">
+                <span class="caption-1" style="color: var(--foreground-neutral-secondary)">{{it.detail}}</span>
+              </sc-if>
+            </div>
+            <x-import component-from-global-scope="LoComm.Button" variant="outlined" color="assistive" size="small" onClick="{{it.ask}}">취소</x-import>
+          </div>
+        </sc-for>
+      </div>
+      <span class="caption-1" style="color: var(--foreground-neutral-tertiary)">보낸 호감은 7일 뒤 사라져요. 보낸 뒤에는 방식을 바꿀 수 없어요.</span>
+    </sc-if>
+
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-12); text-align: center">
+        <span style="width: 64px; height: 64px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-tertiary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="heart" size="{{s32}}"></x-import></span>
+        <span class="headline-2">보낸 호감이 없어요</span>
+        <span class="body-2-reading" style="color: var(--foreground-neutral-tertiary)">감지를 켜고 마음 가는 사람에게 보내 보세요.</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{asking}}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="LoComm.Dialog" open="{{ true }}" title="{{askTitle}}" confirm-label="호감 취소" cancel-label="그대로 두기" destructive="{{ true }}" onConfirm="{{confirm}}" onCancel="{{close}}" onDismiss="{{close}}">취소해도 오늘 쓴 횟수는 돌아오지 않아요. 이름이나 힌트를 담아 보냈다면 상대의 받은 호감함에서도 사라져요.</x-import>
+  </sc-if>
+  <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: var(--space-20); right: var(--space-20); bottom: var(--space-24)">
+      <x-import component-from-global-scope="LoComm.Toast">호감을 취소했어요.</x-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { removed: [], ask: null, done: false }; }
+  renderVals() {
+    const s = this.state;
+    const all = [
+      { id: 'a', nick: '노을', mode: '완전 익명', badgeColor: 'neutral', left: '5일 남음', detail: '' },
+      { id: 'b', nick: '라떼', mode: '익명 + 힌트', badgeColor: 'violet', left: '2일 남음', detail: '보낸 힌트: 20대 초반' }
+    ];
+    const items = all.filter((x) => s.removed.indexOf(x.id) < 0).map((x) => ({ ...x, ask: () => this.setState({ ask: x, done: false }) }));
+    return {
+      s32: 32, s40: 40,
+      items, hasItems: items.length > 0, empty: items.length === 0,
+      asking: !!s.ask, askTitle: s.ask ? s.ask.nick + '님에게 보낸 호감을 취소할까요?' : '',
+      confirm: () => this.setState({ removed: s.removed.concat([s.ask.id]), ask: null, done: true }),
+      close: () => this.setState({ ask: null }),
+      done: s.done
+    };
+  }
+}
+</script>
+</body>
+</html>

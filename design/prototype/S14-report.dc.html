@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S14 신고하기</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-ibtn{text-decoration:none}
+.reason{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-14,14px) var(--space-16);border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--line-neutral-secondary);cursor:pointer}
+.reason[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--line-brand-primary, var(--surface-brand-primary));background:var(--background-neutral-secondary)}
+.reason:focus-visible{outline:2px solid var(--surface-brand-primary);outline-offset:2px}
+.dot{width:20px;height:20px;flex:none;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line-neutral-primary, var(--foreground-neutral-quaternary));display:flex;align-items:center;justify-content:center}
+.reason[aria-checked="true"] .dot{box-shadow:inset 0 0 0 6px var(--surface-brand-primary)}
+textarea.memo{box-sizing:border-box;width:100%;min-height:96px;resize:none;padding:var(--space-12) var(--space-16);border:0;border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--line-neutral-secondary);font:inherit;color:inherit;background:transparent}
+textarea.memo:focus{outline:none;box-shadow:inset 0 0 0 2px var(--surface-brand-primary)}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8)">
+    <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="{{backHref}}" aria-label="뒤로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+    <h1 class="headline-1" style="margin: 0">{{target}}님 신고하기</h1>
+  </div>
+
+  <sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+    <div style="flex-grow: 1; overflow: auto; display: flex; flex-direction: column; gap: var(--space-20); padding: var(--space-8) var(--space-20) var(--space-20)">
+      <div role="radiogroup" aria-label="신고 이유" style="display: flex; flex-direction: column; gap: var(--space-8)">
+        <span class="label-1-normal" style="font-weight: 600">어떤 문제가 있었나요?</span>
+        <sc-for list="{{reasons}}" as="r" hint-placeholder-count="4">
+          <button class="reason" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}">
+            <span class="dot"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><span class="body-2-normal" style="font-weight: 600">{{r.label}}</span><span class="caption-1" style="color: var(--foreground-neutral-tertiary)">{{r.desc}}</span></span>
+          </button>
+        </sc-for>
+      </div>
+
+      <label style="display: flex; flex-direction: column; gap: var(--space-8)">
+        <span class="label-1-normal" style="font-weight: 600">자세한 내용 (선택)</span>
+        <textarea class="memo body-2-normal" maxlength="500" placeholder="있었던 일을 적어 주시면 확인에 도움이 돼요." value="{{memo}}" onInput="{{onMemo}}"></textarea>
+        <span class="caption-1" style="align-self: flex-end; color: var(--foreground-neutral-tertiary)">{{memoLen}} / 500</span>
+      </label>
+
+      <sc-if value="{{fromChat}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+          <x-import component-from-global-scope="LoComm.Checkbox" checked="{{attach}}" onChange="{{toggleAttach}}" label="대화 내용 함께 보내기"></x-import>
+          <span class="caption-1" style="color: var(--foreground-neutral-tertiary); padding-left: 28px">체크하면 이 대화방의 최근 메시지를 운영팀이 볼 수 있어요. 평소에는 아무도 대화를 볼 수 없어요.</span>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; gap: var(--space-8); align-items: flex-start; color: var(--foreground-neutral-tertiary)">
+        <x-import component-from-global-scope="LoComm.Icon" name="circleInfoFill" size="{{s16}}"></x-import>
+        <span class="caption-1">신고하면 이 사람은 자동으로 차단돼요. 상대에게는 신고 사실이 알려지지 않아요.</span>
+      </div>
+    </div>
+    <div style="flex: none; padding: var(--space-12) var(--space-20) var(--space-24)">
+      <x-import component-from-global-scope="LoComm.Button" variant="solid" color="primary" size="large" full-width="{{ true }}" disabled="{{noReason}}" onClick="{{submit}}">신고하기</x-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-12); padding: 0 var(--space-32); text-align: center">
+      <span style="width: 64px; height: 64px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-brand-primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="circleCheckFill" size="{{s32}}"></x-import></span>
+      <span class="heading-2">신고를 받았어요</span>
+      <span class="body-2-reading" style="color: var(--foreground-neutral-secondary)">{{target}}님은 차단했어요. 운영팀이 확인하고 필요하면 이용을 제한해요. 결과는 따로 알려 드리지 않아요.</span>
+    </div>
+    <div style="flex: none; padding: var(--space-12) var(--space-20) var(--space-24)">
+      <a class="lc-btn lc-btn--solid lc-btn--primary lc-btn--large lc-btn--full" href="S11-chats.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">확인</span></span></a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800},"from":{"editor":"enum","options":["chat","profile"],"default":"chat"},"nick":{"editor":"text","default":"하늘"}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { reason: null, memo: '', attach: true, sent: false }; }
+  renderVals() {
+    const s = this.state;
+    const from = this.props.from || 'chat';
+    const list = [
+      { id: 'msg', label: '불쾌하거나 성적인 메시지', desc: '욕설, 성희롱, 원치 않는 사진 등' },
+      { id: 'follow', label: '따라다니거나 불안하게 해요', desc: '만나자고 강요하거나 주변을 맴돌아요' },
+      { id: 'fake', label: '사칭이나 다른 사람 사진', desc: '본인이 아닌 사진, 다른 사람 행세' },
+      { id: 'etc', label: '기타', desc: '광고, 사기 등 그 밖의 문제' }
+    ];
+    return {
+      s16: 16, s32: 32,
+      target: this.props.nick || '하늘',
+      backHref: from === 'chat' ? 'S12-chat-active.dc.html' : 'S08-profile-sheet.dc.html',
+      fromChat: from === 'chat',
+      reasons: list.map((r) => ({ ...r, on: s.reason === r.id ? 'true' : 'false', pick: () => this.setState({ reason: r.id }) })),
+      memo: s.memo, memoLen: s.memo.length,
+      onMemo: (e) => this.setState({ memo: e.target.value.slice(0, 500) }),
+      attach: s.attach, toggleAttach: () => this.setState({ attach: !s.attach }),
+      noReason: !s.reason,
+      submit: () => this.setState({ sent: true }),
+      editing: !s.sent, sent: s.sent
+    };
+  }
+}
+</script>
+</body>
+</html>

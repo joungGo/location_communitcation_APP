@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이용 정지 안내</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn{text-decoration:none}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--space-20); padding: 0 var(--space-24)">
+    <span style="width: 64px; height: 64px; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-negative-strong, var(--foreground-negative-primary)); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="LoComm.Icon" name="lock" size="{{s32}}"></x-import></span>
+    <div style="display: flex; flex-direction: column; gap: var(--space-8)">
+      <h1 class="title-3" style="margin: 0">이용이 잠시 정지됐어요</h1>
+      <p class="body-1-reading" style="margin: 0; color: var(--foreground-neutral-secondary)">신고가 확인되어 {{until}}까지 로콤을 쓸 수 없어요. 그동안 주변 목록에 보이지 않고, 호감과 메시지도 보낼 수 없어요.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16); border-radius: var(--radius-16); background: var(--background-neutral-secondary)">
+      <span style="display: flex; justify-content: space-between"><span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">사유</span><span class="label-1-normal" style="font-weight: 600">불쾌한 메시지</span></span>
+      <span style="display: flex; justify-content: space-between"><span class="label-1-normal" style="color: var(--foreground-neutral-tertiary)">기간</span><span class="label-1-normal" style="font-weight: 600">7일 (12월 26일 23:59까지)</span></span>
+    </div>
+    <p class="caption-1" style="margin: 0; color: var(--foreground-neutral-tertiary)">누가 신고했는지는 알려 드리지 않아요. 잘못된 정지라고 생각하면 아래 메일로 알려 주세요. 탈퇴는 정지 중에도 할 수 있어요.</p>
+  </div>
+  <div style="flex: none; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-20) var(--space-24)">
+    <x-import component-from-global-scope="LoComm.Button" variant="solid" color="primary" size="large" full-width="{{ true }}">이의 신청 메일 쓰기</x-import>
+    <a class="lc-btn lc-btn--outlined lc-btn--assistive lc-btn--large lc-btn--full" href="S16-me.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">계정 설정 (탈퇴)</span></span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return { s32: 32, until: '12월 26일' }; }
+}
+</script>
+</body>
+</html>
