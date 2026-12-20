@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S07 오늘 스친 사람</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/locomm/tokens.css">
+<link rel="stylesheet" href="ds/locomm/components/bundle.css">
+<script src="ds/locomm/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a.lc-btn,a.lc-tbtn,a.lc-ibtn,a.lc-bnav__item{text-decoration:none}
+a.lc-seg__item{display:flex;align-items:center;justify-content:center;text-decoration:none}
+a.row{text-decoration:none;color:inherit}
+a.row:focus-visible{outline:2px solid var(--foreground-brand-primary);outline-offset:2px}
+.scroll{overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--background-neutral-primary); color: var(--foreground-neutral-primary); font-family: var(--font-sans); word-break: keep-all; overflow: hidden">
+  <sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}">
+    <div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-8) 0 var(--space-20)">
+      <div style="display: flex; align-items: center; gap: var(--space-8)">
+        <h1 class="heading-2" style="margin: 0">주변</h1>
+        <span class="caption-1" style="display: inline-flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-8); border-radius: 999px; background: var(--surface-positive-primary); color: var(--foreground-accent-green); font-weight: 600">
+          <span style="width: 6px; height: 6px; border-radius: 999px; background: var(--foreground-positive-primary)"></span>감지 중
+        </span>
+      </div>
+      <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S17-inbox.dc.html" aria-label="받은 호감함, 새 항목 있음"><x-import component-from-global-scope="LoComm.Icon" name="heart"></x-import><span class="lc-ibtn__badge"><x-import component-from-global-scope="LoComm.PushBadge" variant="dot"></x-import></span></a>
+    </div>
+    <div style="flex: none; padding: 0 var(--space-20) var(--space-4)">
+      <div class="lc-seg lc-seg--medium" role="tablist" aria-label="보기 방식">
+        <a class="lc-seg__item" role="tab" aria-selected="false" href="S07-home-on.dc.html">목록</a>
+        <a class="lc-seg__item" role="tab" aria-selected="false" href="S07-lounge.dc.html">라운지</a>
+        <a class="lc-seg__item is-active" role="tab" aria-selected="true" href="S07-passed.dc.html">스친 사람</a>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{isOff}}" hint-placeholder-val="{{ false }}">
+    <div style="height: 56px; flex: none; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8)">
+      <a class="lc-ibtn lc-ibtn--normal lc-ibtn--normal-xlarge" href="S06-home-off.dc.html" aria-label="뒤로"><x-import component-from-global-scope="LoComm.Icon" name="chevronLeft"></x-import></a>
+      <h1 class="headline-1" style="margin: 0">오늘 스친 사람</h1>
+    </div>
+  </sc-if>
+
+  <div class="scroll" style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-8) var(--space-20) var(--space-24)">
+    <div style="display: flex; gap: var(--space-8); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); background: var(--background-neutral-secondary)">
+      <x-import component-from-global-scope="LoComm.Icon" name="clock" size="{{s18}}" color="var(--foreground-neutral-tertiary)"></x-import>
+      <span class="label-1-reading" style="color: var(--foreground-neutral-secondary)">최근 24시간 동안 가까이 있었던 사람이에요. 자리를 떠난 뒤에도 호감을 보낼 수 있어요. 상대에게는 이 목록에 있다는 걸 알리지 않아요.</span>
+    </div>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <section style="display: flex; flex-direction: column; gap: var(--space-4)">
+        <h2 class="label-1-normal" style="margin: 0 0 var(--space-4); color: var(--foreground-neutral-tertiary); font-weight: 600">{{g.title}}</h2>
+        <sc-for list="{{g.rows}}" as="p" hint-placeholder-count="3">
+          <a class="row" href="{{p.href}}" aria-label="{{p.aria}}" style="display: flex; align-items: center; gap: var(--space-12); padding: var(--space-8) 0">
+            <span style="width: 52px; height: 52px; flex: none; border-radius: 999px; background: var(--background-neutral-secondary); color: var(--foreground-neutral-quaternary); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><x-import component-from-global-scope="LoComm.Icon" name="personFill" size="{{s44}}"></x-import></span>
+            <span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+              <span style="display: flex; align-items: center; gap: var(--space-6)">
+                <span class="body-1-normal" style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{p.nick}}</span>
+                <x-import component-from-global-scope="LoComm.ContentBadge" size="xsmall" variant="outlined">{{p.gender}}</x-import>
+              </span>
+              <span class="caption-1" style="color: {{p.metaColor}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{p.meta}}</span>
+            </span>
+            <sc-if value="{{p.sent}}" hint-placeholder-val="{{ false }}">
+              <span class="caption-2" style="flex: none; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-6); border-radius: 999px; background: var(--surface-brand-subtle); color: var(--foreground-brand-primary); font-weight: 600"><x-import component-from-global-scope="LoComm.Icon" name="heartFill" size="{{s12}}"></x-import>보냄</span>
+            </sc-if>
+            <x-import component-from-global-scope="LoComm.Icon" name="chevronRight" size="{{s20}}" color="var(--foreground-neutral-quaternary)"></x-import>
+          </a>
+        </sc-for>
+      </section>
+    </sc-for>
+
+    <span class="caption-1" style="text-align: center; color: var(--foreground-neutral-tertiary)">24시간이 지나면 목록에서 사라져요. 차단한 사람은 보이지 않아요.</span>
+  </div>
+
+  <sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}">
+    <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: var(--space-12) var(--space-20); box-shadow: inset 0 1px 0 var(--line-neutral-tertiary)">
+      <span class="label-1-normal" style="color: var(--foreground-neutral-secondary)">오늘 남은 호감 <span style="color: var(--foreground-brand-primary); font-weight: 600">2</span>/3</span>
+      <a class="lc-btn lc-btn--outlined lc-btn--assistive lc-btn--small" href="S06-home-off.dc.html"><span class="lc-btn__content"><span class="lc-btn__label">감지 끄기</span></span></a>
+    </div>
+  </sc-if>
+
+  <nav class="lc-bnav" aria-label="주요 메뉴" style="flex: none">
+    <div class="lc-bnav__row">
+      <a class="lc-bnav__item is-active" aria-current="page" href="{{homeHref}}"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="homeFill"></x-import></span><span class="lc-bnav__label">주변</span></a>
+      <a class="lc-bnav__item" href="S11-chats.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="bubble"></x-import></span><span class="lc-bnav__label">대화</span></a>
+      <a class="lc-bnav__item" href="S16-me.dc.html"><span class="lc-bnav__icon"><x-import component-from-global-scope="LoComm.Icon" name="person"></x-import></span><span class="lc-bnav__label">내 정보</span></a>
+    </div>
+    <div class="lc-bnav__safe"></div>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["on","off"],"default":"on"},"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = (this.props.mode ?? 'on') === 'on';
+    const row = (nick, gender, opts = {}) => {
+      const near = on && !!opts.near;
+      const meta = near ? '지금 주변에 있어요' : (opts.code ? '모임 · ' + opts.code : '지금은 주변에 없어요');
+      return {
+        nick, gender, sent: !!opts.sent, meta,
+        metaColor: near ? 'var(--foreground-accent-green)' : 'var(--foreground-neutral-tertiary)',
+        href: near ? 'S08-profile-sheet.dc.html' : 'S08-passed.dc.html',
+        aria: nick + ', ' + gender + ', ' + meta + (opts.sent ? ', 내가 호감을 보냄' : '')
+      };
+    };
+    const today = [
+      row('노을', '여성', { near: true, sent: true }),
+      row('하늘', '여성', { near: true }),
+      row('바람', '남성', { code: '토요 러닝 크루 뒤풀이' }),
+      row('소나기', '여성', { code: '토요 러닝 크루 뒤풀이' })
+    ];
+    const yesterday = [
+      row('모래', '남성'),
+      row('은하수', '여성')
+    ];
+    return {
+      s12: 12, s18: 18, s20: 20, s44: 44,
+      isOn: on, isOff: !on,
+      homeHref: on ? 'S07-home-on.dc.html' : 'S06-home-off.dc.html',
+      groups: [
+        { title: '오늘 · ' + today.length + '명', rows: today },
+        { title: '어제 · ' + yesterday.length + '명', rows: yesterday }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

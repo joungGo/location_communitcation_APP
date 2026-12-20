@@ -43,7 +43,7 @@
 | Button, TextButton, IconButton | `LoCommButton`, `LoCommTextButton`, `LoCommIconButton` | solid / outlined, primary / assistive, 크기 4단계 |
 | TextField | `LoCommTextField` | 도움말·오류 문구, 글자 수 |
 | Checkbox, Radio, Switch | `LoCommCheckbox`, `LoCommRadio`, `LoCommSwitch` | |
-| Chip, SegmentedControl, Tab | `LoCommChip`, `LoCommSegmentedControl`, `LoCommTab` | 목록/라운지 전환은 SegmentedControl |
+| Chip, SegmentedControl, Tab | `LoCommChip`, `LoCommSegmentedControl`, `LoCommTab` | 목록/라운지/스친 사람 전환은 SegmentedControl |
 | ContentBadge, PushBadge | `LoCommBadge`, `LoCommPushBadge` | |
 | ListCell, Divider | `LoCommListCell`, `LoCommDivider` | |
 | BottomNavigation | `LoCommBottomBar` | 탭 3개: 주변, 대화, 내 정보 |
@@ -65,7 +65,8 @@
 | S06 | 홈: 감지 꺼짐 | `S06-home-off.dc.html` | `S06-code` 모임 코드 시트 |
 | S07 | 홈: 감지 중 (목록) | `S07-home-on.dc.html` | `S07-hidden` 5명 미만, `S07-zero`, `S07-nobody`, `S07-searching` |
 | S07 | 라운지 보기 + 호감 흐름 | `S07-lounge.dc.html` | `S07-lounge-few` 10명 미만 |
-| S08 | 프로필 시트 | `S08-profile-sheet.dc.html` | `S08-sent`, `S08-limit`, `S08-away` |
+| S07 | 오늘 스친 사람 | `S07-passed.dc.html` | `S07-passed-off` 감지 꺼짐(S06)에서 열기 |
+| S08 | 프로필 시트 | `S08-profile-sheet.dc.html` | `S08-sent`, `S08-limit`, `S08-passed` 떠난 사람에게 보내기, `S08-away` 스친 지 24시간 지남 |
 | S09 | 호감 보내기 시트 | `S09-like-sheet.dc.html` | |
 | S10 | 매칭 | `S10-match.dc.html` | |
 | S11 | 대화 목록 | `S11-chats.dc.html` | `S11-empty` |
@@ -85,10 +86,15 @@
 - **익명:** 주변 목록과 라운지에는 사진, 닉네임, 성별만 보인다. 실명은 1:1 채팅에서 본인이 '실명 공개'를 고를 때만, 가입 때 본인인증한 이름이 그대로 간다. 사용자가 직접 입력하지 않는다.
 - **위치:** 다른 사람의 실제 위치, 거리, 방향, 신호 세기는 어떤 화면에도 보여 주지 않는다. 본인이 허락해도 마찬가지다 (2026-12-20 결정).
 - **라운지 보기:** 공간을 라운지 그림으로 그리고 감지된 사람을 테이블·소파에 무작위로 앉힌다. 자리는 신호 세기·방향과 상관없고, 화면을 열 때와 사람이 들고 날 때 다시 섞는다. 위치 권한을 쓰지 않는다. 모임 코드로 켰으면 간판에 공간 이름을 띄운다.
+- **오늘 스친 사람:** 최근 24시간 안에 블루투스로 감지됐던 사람을 '오늘·어제'로만 묶어 보여 주고, 떠난 뒤에도 호감을 보낼 수 있다(하루 3명 한도에 포함). 감지 시각은 보여 주지 않고, 모임 코드로 만났으면 모임 이름만 붙인다. 차단한 사람은 빠진다. 서버는 24시간이 지나면 이 기록을 지운다 (2026-12-20 결정, 24시간은 추측값).
+- **먼 거리 연결:** GPS·거리 기반 목록은 첫 버전에 넣지 않는다. 떠난 뒤의 연결은 '오늘 스친 사람'으로 대신한다 (2026-12-20 결정).
 - **이 공간의 호감 흐름:** 공간 전체 호감 합계만 보여 준다. 주변 10명 이상일 때만, 몇 분씩 늦춰 묶어서 보여 준다 (숫자는 추측값).
 - **받은 호감 수:** 주변 5명 미만이면 숫자를 숨긴다.
+- **지원 버전:** Android 12(API 31) 이상만 지원한다. 블루투스는 `BLUETOOTH_SCAN`·`BLUETOOTH_ADVERTISE` 에 `neverForLocation` 을 선언하고 위치 권한은 요청하지 않는다 (2026-12-20 결정).
+- **힌트의 장소:** 첫 버전은 직접 입력만 받는다. "현재 위치 붙이기"는 위치기반서비스사업 신고를 확인한 뒤 넣는다 (2026-12-20 결정).
+- **본인인증:** PASS 연동은 인터페이스만 두고 가짜 구현으로 동작시킨다. 실제 업체는 나중에 정한다.
 - **다음 버전:** 매칭 후 서로 찾기 (둘 다 켰을 때 10분, 가까울수록 밝기·진동). 첫 버전에는 넣지 않는다.
 
 ## 아직 추측인 값
 
-추천 문구 3개, 상의 색 10개 이름, 신고 사유 4개, 종료 질문 5개, 정지 기간(7일·영구), 호감 흐름 기준(10명, 30분)은 프로토타입에 넣은 제안값이다. 카카오 로그인 버튼과 PASS 인증 창은 출시 때 각 회사 가이드를 따른다.
+추천 문구 3개, 상의 색 10개 이름, 신고 사유 4개, 종료 질문 5개, 정지 기간(7일·영구), 호감 흐름 기준(10명, 30분), 스친 사람 보관 기간(24시간)은 프로토타입에 넣은 제안값이다. 카카오 로그인 버튼과 PASS 인증 창은 출시 때 각 회사 가이드를 따른다.
