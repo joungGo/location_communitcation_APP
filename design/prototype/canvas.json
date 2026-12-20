@@ -215,7 +215,7 @@
    "y": 3540,
    "w": 360,
    "h": 800,
-   "title": "S08 상태: 범위를 벗어남",
+   "title": "S08 상태: 스친 지 24시간 지남",
    "is_interactive": true
   },
   "S12-chat-closed.dc.html": {
@@ -313,6 +313,30 @@
    "h": 800,
    "title": "S07 라운지: 10명 미만 (호감 흐름 숨김)",
    "is_interactive": true
+  },
+  "S07-passed.dc.html": {
+   "x": 4400,
+   "y": 0,
+   "w": 360,
+   "h": 800,
+   "title": "S07 오늘 스친 사람 (24시간)",
+   "is_interactive": true
+  },
+  "S08-passed.dc.html": {
+   "x": 3960,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S08 상태: 떠난 사람에게 보내기",
+   "is_interactive": true
+  },
+  "S07-passed-off.dc.html": {
+   "x": 4400,
+   "y": 3540,
+   "w": 360,
+   "h": 800,
+   "title": "S07 스친 사람: 감지 꺼짐에서 열기",
+   "is_interactive": true
   }
  },
  "order": [
@@ -338,6 +362,7 @@
   "S11-chats.dc.html",
   "S16-me.dc.html",
   "S07-lounge.dc.html",
+  "S07-passed.dc.html",
   "S03-minor.dc.html",
   "S05-denied.dc.html",
   "S08-sent.dc.html",
@@ -353,7 +378,9 @@
   "F17-survey.dc.html",
   "X-suspended.dc.html",
   "A-admin.dc.html",
-  "S07-lounge-few.dc.html"
+  "S07-lounge-few.dc.html",
+  "S08-passed.dc.html",
+  "S07-passed-off.dc.html"
  ],
  "notes": {
   "h1": {
@@ -361,7 +388,7 @@
    "y": -280,
    "text": "H1 · 익명이 확실하면 첫 호감을 보낸다",
    "kind": "title1",
-   "maxW": 3880
+   "maxW": 4760
   },
   "h2": {
    "x": 0,
@@ -398,7 +425,7 @@
    "y": 3260,
    "text": "예외 상태 · 기획서의 '상태와 예외' 열",
    "kind": "title1",
-   "maxW": 3480
+   "maxW": 4760
   },
   "h5": {
    "x": 0,
@@ -415,12 +442,20 @@
    "maxW": 2600
   },
   "mapnote": {
-   "x": 4400,
+   "x": 4840,
    "y": 0,
    "w": 400,
    "size": "m",
    "fill": "purple",
    "text": "보기 방식은 '라운지'예요 (2026-12-20 결정)\n\n• 지금 공간을 라운지 그림으로 그리고, 감지된 사람을 테이블·소파에 무작위로 앉혀요. 신호 세기·방향은 쓰지 않고, 열 때마다 다시 섞어요. 위치 권한이 필요 없어요.\n• 아래 카드는 이 공간의 호감 흐름이에요. 공간 전체 합계만, 10명 이상일 때만, 몇 분씩 모아서 보여 줘요.\n• 모임 코드로 켜면 간판에 공간 이름이 떠요 (Tweaks의 sign).\n• 다른 사람의 실제 위치는 보여 주지 않아요. 매칭 후 서로 찾기는 다음 버전이에요."
+  },
+  "passednote": {
+   "x": 5300,
+   "y": 0,
+   "w": 400,
+   "size": "m",
+   "fill": "purple",
+   "text": "오늘 스친 사람 (2026-12-20 결정)\n\n• 먼 거리 연결은 첫 버전에서 빼고, 대신 이 목록을 넣어요.\n• 블루투스로 감지됐던 사람을 24시간 동안 남겨요. 자리를 떠난 뒤에도 호감을 보낼 수 있어요.\n• 위치 권한은 여전히 묻지 않아요. 시각은 보여 주지 않고 '오늘·어제'로만 묶어요.\n• 하루 3명 한도에 함께 들어가요. 차단한 사람은 빠져요.\n• 24시간은 제안값이에요."
   }
  },
  "designSystems": [
