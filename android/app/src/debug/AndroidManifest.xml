@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 시험 화면의 'CPU 깨워 두기' 비교용. 출시 앱에 넣을지는 시험 결과로 정한다. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application>
+        <activity
+            android:name=".blelab.BleLabActivity"
+            android:exported="true"
+            android:label="LoComm 블루투스 시험"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.locomm.app.blelab">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

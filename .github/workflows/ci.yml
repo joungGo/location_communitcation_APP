@@ -37,4 +37,9 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew spotlessCheck testDebugUnitTest assembleDebug
+      - run: ./gradlew spotlessCheck testDebugUnitTest checkDebugManifestPermissions checkReleaseManifestPermissions assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: locomm-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
