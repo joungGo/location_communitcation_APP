@@ -5,6 +5,7 @@
 - `android/`: Kotlin + Jetpack Compose 앱. 독립 Gradle 빌드라 `android/` 안에서 `./gradlew`를 실행한다.
 - `server/`: Spring Boot(Kotlin) API. 마찬가지로 `server/` 안에서 `./gradlew`를 실행한다.
 - `design/`: 화면·토큰 기준. UI 작업 전에 `design/design.md`를 읽는다. 색·글자는 `LoCommTheme`의 시맨틱 이름만 쓴다.
+- `docs/tech-design.md`: 6단계 기술 설계(아키텍처, 데이터 모델, API, BLE 감지·익명 규칙, ADR). 서버·감지·API 작업 전에 읽고, 결정을 바꾸면 ADR 표에 새 줄을 더한다.
 
 ## 명령
 
