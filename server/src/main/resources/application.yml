@@ -1,3 +1,29 @@
 spring:
   application:
     name: locomm-server
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${LOCOMM_DB_URL}
+    username: ${LOCOMM_DB_USERNAME}
+    password: ${LOCOMM_DB_PASSWORD}
+
+locomm:
+  # 비밀 값은 환경 변수로만 받는다. 없으면 서버가 뜨지 않는다. 모두 base64로 적은 32바이트.
+  secrets:
+    jwt: ${LOCOMM_JWT_SECRET}
+    real-name-key: ${LOCOMM_REAL_NAME_KEY}
+    ci-hash-key: ${LOCOMM_CI_HASH_KEY}
+  auth:
+    access-token-ttl: 30m
+    refresh-token-ttl: 30d
+  kakao:
+    mode: real
+    app-id: ${LOCOMM_KAKAO_APP_ID}
+  # identity.provider 는 업체가 정해지면 그 구현체 이름을 넣는다. 지금은 개발용 fake 뿐이라 운영에서는 비워 둔다.
+  terms:
+    # 약관을 고치면 버전을 올린다. 위치기반서비스 약관이 필요해지면 LOCATION 을 더한다.
+    required:
+      SERVICE: "1"
+      PRIVACY: "1"
