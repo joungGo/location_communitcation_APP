@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">LoComm</string>
+    <string name="detection_channel">주변 감지</string>
+    <string name="detection_on">주변 감지 중</string>
+    <string name="detection_bluetooth_off">블루투스가 꺼져 있어요</string>
+    <string name="detection_stop">끄기</string>
 </resources>

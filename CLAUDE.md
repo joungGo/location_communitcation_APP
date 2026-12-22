@@ -9,7 +9,8 @@
 
 ## 명령
 
-- 서버 검사+테스트: `cd server && ./gradlew check`
+- 서버 검사+테스트: `cd server && ./gradlew check` (도커가 떠 있어야 한다. 테스트가 PostgreSQL 컨테이너를 띄운다)
+- 서버 로컬 실행: `cd server && ./gradlew bootTestRun --args='--spring.profiles.active=local'` (도커 PostgreSQL, 가짜 카카오 로그인 `fake-1`, 가짜 본인인증)
 - 앱 포맷 검사+단위 테스트: `cd android && ./gradlew spotlessCheck testDebugUnitTest` (Android SDK 필요)
 - 포맷 자동 정리: 각 폴더에서 `./gradlew spotlessApply`
 

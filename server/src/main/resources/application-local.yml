@@ -1,0 +1,17 @@
+# 개발·테스트 전용. 가짜 카카오 로그인과 가짜 본인인증을 켠다. prod 프로필과 함께 쓰면 서버가 뜨지 않는다.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/locomm
+    username: locomm
+    password: locomm
+
+locomm:
+  secrets:
+    jwt: bG9jYWwtb25seS1qd3Qtc2VjcmV0LTMyLWJ5dGVzISE=
+    real-name-key: bG9jYWwtb25seS1yZWFsLW5hbWUta2V5LTMyLWJ5ISE=
+    ci-hash-key: bG9jYWwtb25seS1jaS1oYXNoLWtleS0zMi1ieXRlcyE=
+  kakao:
+    mode: fake
+    app-id: 0
+  identity:
+    provider: fake
